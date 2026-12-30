@@ -27,3 +27,17 @@ try {
   print("REJECTED INSERT 2: " + e.message);
   print(JSON.stringify(e.errInfo, null, 1));
 }
+
+// Rejected insert #3: a score above the maximum of the assignment (60 out of 50)
+try {
+  db.submissions.insertOne({
+    assignment: { _id: ObjectId("6718a1c2d4e5f60104000034"), title: "Reflection Essay — CS-107", maxPoints: 50, dueAt: new Date("2026-12-21T16:00:00Z") },
+    course: { _id: ObjectId("6718a1c2d4e5f60103000006"), code: "CS-107", title: "Web Application Development" },
+    student: { _id: ObjectId("6718a1c2d4e5f60102000000"), studentNo: "STU-2023-00101", fullName: "Aruzhan Kassenova" },
+    submittedAt: new Date(), status: "graded", content: "Essay text", attempt: 1, score: 60, schemaVersion: 1
+  });
+  print("UNEXPECTED: insert succeeded");
+} catch (e) {
+  print("REJECTED INSERT 3: " + e.message);
+  print(JSON.stringify(e.errInfo, null, 1));
+}

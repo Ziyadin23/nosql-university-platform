@@ -10,7 +10,10 @@
 //   courses.announcements      maxItems 5   (Subset)
 //   enrollments.recentGrades   maxItems 5   (Subset)
 //   submissions.attachments    maxItems 5
-// Numeric fields use bsonType "number" (int/double/long/decimal are accepted).
+// Numeric fields use bsonType "number" (int/double/long/decimal are accepted);
+// whole numbers (credits, year, counters, attempt) also use multipleOf: 1.
+// The rule score <= assignment.maxPoints compares two fields, which $jsonSchema
+// cannot do, so the submissions validator adds an $expr next to it.
 // =============================================================================
 
 const appDb = process.env.MONGODB_DB ? db.getSiblingDB(process.env.MONGODB_DB) : db;
@@ -41,7 +44,7 @@ appDb.createCollection("courses", {
         title: { bsonType: "string", minLength: 3, maxLength: 120 },
         department: { enum: DEPARTMENTS },
         semester: { bsonType: "string", pattern: SEMESTER_PATTERN },
-        credits: { bsonType: "number", minimum: 2, maximum: 8 },
+        credits: { bsonType: "number", multipleOf: 1, minimum: 2, maximum: 8 },
         description: { bsonType: "string", maxLength: 1000 },
         status: { enum: ["draft", "published", "archived"] },
         instructor: {
@@ -69,9 +72,9 @@ appDb.createCollection("courses", {
             }
           }
         },
-        enrolledCount: { bsonType: "number", minimum: 0 },
+        enrolledCount: { bsonType: "number", multipleOf: 1, minimum: 0 },
         ratingAvg: { bsonType: "number", minimum: 0, maximum: 5 },
-        ratingCount: { bsonType: "number", minimum: 0 },
+        ratingCount: { bsonType: "number", multipleOf: 1, minimum: 0 },
         updatedAt: { bsonType: "date" },
         schemaVersion: { bsonType: "number", minimum: 1, maximum: 1 }
       }
@@ -80,7 +83,7 @@ appDb.createCollection("courses", {
   validationLevel: "strict",
   validationAction: "error"
 });
-appDb.courses.createIndex({ code: 1 }, { unique: true });
+appDb.courses.createIndex({ code: 1, semester: 1 }, { unique: true });   // the same code runs again next semester
 appDb.courses.createIndex({ department: 1, semester: 1, status: 1 });
 appDb.courses.createIndex({ "instructor._id": 1 });
 
@@ -99,7 +102,7 @@ appDb.createCollection("students", {
         fullName: { bsonType: "string", minLength: 3, maxLength: 100 },
         email: { bsonType: "string", pattern: EMAIL_PATTERN, maxLength: 120 },
         program: { enum: PROGRAMS },
-        year: { bsonType: "number", minimum: 1, maximum: 5 },
+        year: { bsonType: "number", multipleOf: 1, minimum: 1, maximum: 5 },
         group: { bsonType: "string", pattern: "^[A-Z]{2}-[0-9]{4}$" },
         createdAt: { bsonType: "date" }
       }
@@ -110,7 +113,6 @@ appDb.createCollection("students", {
 });
 appDb.students.createIndex({ studentNo: 1 }, { unique: true });
 appDb.students.createIndex({ email: 1 }, { unique: true });
-appDb.students.createIndex({ program: 1, year: 1 });
 
 // ---------------------------------------------------------------------------
 // instructors
@@ -137,7 +139,6 @@ appDb.createCollection("instructors", {
 });
 appDb.instructors.createIndex({ employeeId: 1 }, { unique: true });
 appDb.instructors.createIndex({ email: 1 }, { unique: true });
-appDb.instructors.createIndex({ department: 1 });
 
 // ---------------------------------------------------------------------------
 // assignments
@@ -164,7 +165,7 @@ appDb.createCollection("assignments", {
         title: { bsonType: "string", minLength: 3, maxLength: 120 },
         description: { bsonType: "string", maxLength: 2000 },
         type: { enum: ["quiz", "homework", "lab", "project", "exam", "essay"] },
-        maxPoints: { bsonType: "number", minimum: 1, maximum: 200 },
+        maxPoints: { bsonType: "number", multipleOf: 1, minimum: 1, maximum: 200 },
         dueAt: { bsonType: "date" },
         publishedAt: { bsonType: "date" },
         status: { enum: ["draft", "published", "closed"] },
@@ -174,7 +175,7 @@ appDb.createCollection("assignments", {
           required: ["submissionCount"],
           additionalProperties: false,
           properties: {
-            submissionCount: { bsonType: "number", minimum: 0 },
+            submissionCount: { bsonType: "number", multipleOf: 1, minimum: 0 },
             avgScore: { bsonType: "number", minimum: 0, maximum: 200 }
           }
         },
@@ -187,8 +188,6 @@ appDb.createCollection("assignments", {
   validationAction: "error"
 });
 appDb.assignments.createIndex({ "course._id": 1, dueAt: 1 });
-appDb.assignments.createIndex({ status: 1, dueAt: 1 });
-appDb.assignments.createIndex({ "course._id": 1, status: 1 });
 
 // ---------------------------------------------------------------------------
 // enrollments
@@ -226,7 +225,7 @@ appDb.createCollection("enrollments", {
         status: { enum: ["active", "completed", "dropped"] },
         currentGrade: { bsonType: "number", minimum: 0, maximum: 100 },
         progressPct: { bsonType: "number", minimum: 0, maximum: 100 },
-        completedAssignments: { bsonType: "number", minimum: 0 },
+        completedAssignments: { bsonType: "number", multipleOf: 1, minimum: 0 },
         recentGrades: {
           bsonType: "array",
           maxItems: 5,                       // Subset: last 5 grades only
@@ -238,7 +237,7 @@ appDb.createCollection("enrollments", {
               assignmentId: { bsonType: "objectId" },
               title: { bsonType: "string", minLength: 3, maxLength: 120 },
               score: { bsonType: "number", minimum: 0, maximum: 200 },
-              maxPoints: { bsonType: "number", minimum: 1, maximum: 200 },
+              maxPoints: { bsonType: "number", multipleOf: 1, minimum: 1, maximum: 200 },
               submittedAt: { bsonType: "date" }
             }
           }
@@ -273,7 +272,7 @@ appDb.createCollection("submissions", {
           properties: {
             _id: { bsonType: "objectId" },
             title: { bsonType: "string", minLength: 3, maxLength: 120 },
-            maxPoints: { bsonType: "number", minimum: 1, maximum: 200 },
+            maxPoints: { bsonType: "number", multipleOf: 1, minimum: 1, maximum: 200 },
             dueAt: { bsonType: "date" }
           }
         },
@@ -317,18 +316,19 @@ appDb.createCollection("submissions", {
           }
         },
         gradedAt: { bsonType: "date" },
-        attempt: { bsonType: "number", minimum: 1, maximum: 3 },
+        attempt: { bsonType: "number", multipleOf: 1, minimum: 1, maximum: 3 },
         schemaVersion: { bsonType: "number", minimum: 1, maximum: 1 }
       }
-    }
+    },
+    // A missing score sorts below every number, so ungraded work passes.
+    $expr: { $lte: ["$score", "$assignment.maxPoints"] }
   },
   validationLevel: "strict",
   validationAction: "error"
 });
-appDb.submissions.createIndex({ "assignment._id": 1, status: 1, score: -1 });
+appDb.submissions.createIndex({ "assignment._id": 1, status: 1, submittedAt: 1 });   // grading queue, oldest first
 appDb.submissions.createIndex({ "student._id": 1, submittedAt: -1 });
 appDb.submissions.createIndex({ "course._id": 1, submittedAt: -1 });
-appDb.submissions.createIndex({ submittedAt: -1 });
 
 // ---------------------------------------------------------------------------
 // announcements
@@ -370,7 +370,6 @@ appDb.createCollection("announcements", {
   validationAction: "error"
 });
 appDb.announcements.createIndex({ "course._id": 1, publishedAt: -1 });
-appDb.announcements.createIndex({ publishedAt: -1 });
 
 // Summary
 print("Collections and validators created in database: " + appDb.getName());

@@ -2,8 +2,9 @@
 // Business question: the department renames CS-101 to "Introduction to Database
 // Systems"; the course document and every copy in assignments, enrollments and
 // submissions must show the new title.
-// If a later updateMany fails, copies disagree: re-run the failed update (or a
-// repair job comparing course._id with courses.title) until it succeeds.
+// The course (source of truth) is written first. If a later updateMany fails, some
+// copies keep the old title; every step is safe to repeat, so run this file again or
+// run data/repair_course_copies.js, which finds and fixes the copies that lag.
 const courseId = ObjectId("6718a1c2d4e5f60103000000");
 const newTitle = "Introduction to Database Systems";
 print(EJSON.stringify(db.courses.updateOne({ _id: courseId },

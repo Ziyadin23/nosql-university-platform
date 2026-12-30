@@ -1,2 +1,2 @@
-{"_id":{"$oid":"6718a1c2d4e5f60105000002"},"student":{"studentNo":"STU-2025-00101"},"course":{"code":"PHYS-109","title":"Mathematical Physics"}}
+{"_id":{"$oid":"6718a1c2d4e5f60105ff0001"},"student":{"studentNo":"STU-2023-00101"},"course":{"code":"HUM-105","title":"Sociology"}}
 {"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}

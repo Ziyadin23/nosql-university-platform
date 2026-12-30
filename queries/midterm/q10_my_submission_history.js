@@ -1,5 +1,5 @@
 // Op 10 — Student submission history.
-// Business question: what are the 10 latest submissions of student STU-2025-00101,
+// Business question: what are the 10 latest submissions of student STU-2023-00101,
 // newest first, with the assignment title and course code already stored inside
 // each submission? Follows the reference student._id with the index on
 // {student._id, submittedAt: -1}.

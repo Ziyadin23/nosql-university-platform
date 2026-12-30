@@ -12,8 +12,8 @@
   },
   "semester": "2026-Fall",
   "status": "active",
-  "currentGrade": 84.5,
-  "progressPct": 62,
+  "currentGrade": 85.9,
+  "progressPct": 63,
   "completedAssignments": 5,
   "recentGrades": [
     {
@@ -24,6 +24,13 @@
       "submittedAt": { "$date": "2026-11-08T16:20:00Z" }
     },
     {
+      "assignmentId": { "$oid": "6718a1c2d4e5f60123456203" },
+      "title": "Midterm Exam",
+      "score": 76,
+      "maxPoints": 100,
+      "submittedAt": { "$date": "2026-10-28T09:05:00Z" }
+    },
+    {
       "assignmentId": { "$oid": "6718a1c2d4e5f60123456201" },
       "title": "Normalization and Schema Design",
       "score": 88,
@@ -31,11 +38,18 @@
       "submittedAt": { "$date": "2026-10-11T18:42:00Z" }
     },
     {
-      "assignmentId": { "$oid": "6718a1c2d4e5f60123456203" },
-      "title": "Midterm Exam",
-      "score": 76,
-      "maxPoints": 100,
-      "submittedAt": { "$date": "2026-10-28T09:05:00Z" }
+      "assignmentId": { "$oid": "6718a1c2d4e5f60123456206" },
+      "title": "Quiz 1: Document Model",
+      "score": 17,
+      "maxPoints": 20,
+      "submittedAt": { "$date": "2026-09-29T10:30:00Z" }
+    },
+    {
+      "assignmentId": { "$oid": "6718a1c2d4e5f60123456205" },
+      "title": "Lab 1: CRUD Operations",
+      "score": 45,
+      "maxPoints": 50,
+      "submittedAt": { "$date": "2026-09-20T15:10:00Z" }
     }
   ],
   "enrolledAt": { "$date": "2026-09-02T08:15:00Z" }

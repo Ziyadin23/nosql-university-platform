@@ -1,8 +1,8 @@
-{"code":"CS-109","title":"Programming Fundamentals","department":"Computer Science","credits":6,"ratingAvg":4.9}
-{"code":"CS-112","title":"Human-Computer Interaction","department":"Computer Science","credits":5,"ratingAvg":4.9}
-{"code":"CS-114","title":"Compilers","department":"Computer Science","credits":4,"ratingAvg":4.9}
-{"code":"HUM-101","title":"Academic Writing","department":"Humanities","credits":6,"ratingAvg":4.9}
-{"code":"HUM-107","title":"World History","department":"Humanities","credits":6,"ratingAvg":4.8}
-{"code":"MATH-105","title":"Mathematical Analysis","department":"Mathematics","credits":5,"ratingAvg":4.8}
-{"code":"CS-110","title":"Information Security","department":"Computer Science","credits":5,"ratingAvg":4.7}
-{"code":"MATH-113","title":"Number Theory","department":"Mathematics","credits":4,"ratingAvg":4.7}
+{"code":"CS-103","title":"Operating Systems","department":"Computer Science","credits":5,"ratingAvg":5}
+{"code":"ECON-108","title":"Financial Markets","department":"Economics","credits":6,"ratingAvg":5}
+{"code":"MATH-114","title":"Actuarial Mathematics","department":"Mathematics","credits":5,"ratingAvg":5}
+{"code":"CS-113","title":"Data Mining","department":"Computer Science","credits":5,"ratingAvg":4.9}
+{"code":"PHYS-103","title":"Thermodynamics","department":"Physics","credits":6,"ratingAvg":4.9}
+{"code":"CS-107","title":"Web Application Development","department":"Computer Science","credits":4,"ratingAvg":4.8}
+{"code":"CS-111","title":"Cloud Computing","department":"Computer Science","credits":5,"ratingAvg":4.8}
+{"code":"MATH-102","title":"Linear Algebra","department":"Mathematics","credits":6,"ratingAvg":4.7}

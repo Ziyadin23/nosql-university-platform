@@ -10,8 +10,8 @@
 //   data/import/submissions.json
 //        -> loaded with insertMany by data/load_submissions_insert_many.js
 //
-// Scale: 40 instructors, 250 students, 80 courses, ~600 assignments,
-//        ~2,000 enrollments, ~12,000 submissions, ~350 announcements.
+// Scale: 40 instructors, 250 students, 80 courses, ~640 assignments,
+//        ~1,250 enrollments, ~6,000 submissions, ~390 announcements.
 // Dates span September–December 2026 (the 2026-Fall semester).
 // =============================================================================
 
@@ -34,6 +34,12 @@ function rand() {
 }
 const randInt = (a, b) => a + Math.floor(rand() * (b - a + 1));
 const pick = (arr) => arr[Math.floor(rand() * arr.length)];
+// Weighted choice: pickWeighted([['a', 0.7], ['b', 0.3]])
+function pickWeighted(pairs) {
+  let r = rand();
+  for (const [value, weight] of pairs) { r -= weight; if (r <= 0) return value; }
+  return pairs[pairs.length - 1][0];
+}
 const round1 = (x) => Math.round(x * 10) / 10;
 const DAY = 24 * 60 * 60 * 1000;
 const REF = new Date('2026-12-10T12:00:00Z'); // "today" of the dataset
@@ -53,19 +59,24 @@ function iso(d) { return d.toISOString(); }
 // ---------------------------------------------------------------------------
 const DEPARTMENTS = ['Computer Science', 'Mathematics', 'Physics', 'Economics', 'Humanities', 'Engineering'];
 const DEPT_PREFIX = { 'Computer Science': 'CS', 'Mathematics': 'MATH', 'Physics': 'PHYS', 'Economics': 'ECON', 'Humanities': 'HUM', 'Engineering': 'ENG' };
-const PROGRAMS = ['Software Engineering', 'Computer Science', 'Data Science', 'Information Systems'];
+// Share of students per program and per year of study (first years are the largest).
+const PROGRAM_WEIGHTS = [['Software Engineering', 0.40], ['Computer Science', 0.25], ['Information Systems', 0.20], ['Data Science', 0.15]];
+const YEAR_WEIGHTS = [[1, 0.32], [2, 0.28], [3, 0.22], [4, 0.18]];
 const PROGRAM_CODE = { 'Software Engineering': 'SE', 'Computer Science': 'CS', 'Data Science': 'DS', 'Information Systems': 'IS' };
-const TITLES = ['Professor', 'Associate Professor', 'Senior Lecturer', 'Lecturer', 'Assistant'];
 const SEMESTER = '2026-Fall';
 const T0 = new Date('2026-09-01T08:00:00Z');
 
+const FEMALE = new Set(['Aigerim', 'Aruzhan', 'Aidana', 'Kamila', 'Madina', 'Zhansaya', 'Dinara', 'Amina', 'Tomiris',
+  'Arailym', 'Zhanar', 'Saule', 'Meruyert', 'Ainur', 'Zarina', 'Gulnara', 'Aizhan', 'Dana', 'Asel', 'Togzhan']);
 const FIRST = ['Aigerim', 'Dias', 'Alikhan', 'Aruzhan', 'Daniyar', 'Aidana', 'Nursultan', 'Kamila', 'Yerlan', 'Madina',
   'Temirlan', 'Zhansaya', 'Askar', 'Dinara', 'Bekzat', 'Amina', 'Madiyar', 'Tomiris', 'Ruslan', 'Arailym',
-  'Sanzhar', 'Aigerim', 'Nurlan', 'Zhanar', 'Arman', 'Saule', 'Yerzhan', 'Meruyert', 'Bauyrzhan', 'Ainur',
-  'Nurbek', 'Zarina', 'Kairat', 'Gulnara', 'Serik', 'Aigerim', 'Talant', 'Aizhan', 'Kuanysh', 'Dana'];
-const LAST = ['Sarsenova', 'Nurgaliyev', 'Beketov', 'Amangeldi', 'Tulegenova', 'Kassenov', 'Iskakova', 'Zhumatov',
-  'Omarova', 'Abishev', 'Kairatova', 'Sadykov', 'Yermekov', 'Dautova', 'Mukhamedov', 'Baimukhanova',
-  'Tolegenov', 'Suleimenova', 'Akhmetov', 'Zhaksylykova', 'Nurpeisov', 'Seitova', 'Kaliyev', 'Rakhimova'];
+  'Sanzhar', 'Asel', 'Nurlan', 'Zhanar', 'Arman', 'Saule', 'Yerzhan', 'Meruyert', 'Bauyrzhan', 'Ainur',
+  'Nurbek', 'Zarina', 'Kairat', 'Gulnara', 'Serik', 'Togzhan', 'Talant', 'Aizhan', 'Kuanysh', 'Dana'];
+const LAST = ['Sarsenov', 'Nurgaliyev', 'Beketov', 'Amangeldi', 'Tulegenov', 'Kassenov', 'Iskakov', 'Zhumatov',
+  'Omarov', 'Abishev', 'Kairatov', 'Sadykov', 'Yermekov', 'Dautov', 'Mukhamedov', 'Baimukhanov',
+  'Tolegenov', 'Suleimenov', 'Akhmetov', 'Zhaksylykov', 'Nurpeisov', 'Seitov', 'Kaliyev', 'Rakhimov'];
+// Surname in the form that matches the first name: Kassenov / Kassenova.
+const surname = (first, last) => (FEMALE.has(first) && /[oe]v$/.test(last) ? last + 'a' : last);
 
 const COURSE_TITLES = {
   'Computer Science': ['Database Systems', 'Algorithms and Data Structures', 'Operating Systems', 'Computer Networks',
@@ -101,7 +112,7 @@ const titlePlan = [
 ];
 for (let i = 0; i < 40; i++) {
   const first = FIRST[(i * 3 + 1) % FIRST.length];
-  const last = LAST[(i * 5 + 2) % LAST.length];
+  const last = surname(first, LAST[(i * 5 + 2) % LAST.length]);
   let email = `${first.toLowerCase()}.${last.toLowerCase()}@univ.edu.kz`;
   let suffix = 1;
   while (usedInstructorEmails.has(email)) { email = `${first.toLowerCase()}.${last.toLowerCase()}${suffix++}@univ.edu.kz`; }
@@ -109,6 +120,7 @@ for (let i = 0; i < 40; i++) {
   const dept = DEPARTMENTS[i % DEPARTMENTS.length];
   const title = titlePlan[i];
   const fullName = (title === 'Professor' || title === 'Associate Professor') ? `Dr. ${first} ${last}` : `${first} ${last}`;
+  const start = randInt(10, 16);
   instructors.push({
     _id: makeId('01', i),
     employeeId: `EMP-${1001 + i}`,
@@ -116,11 +128,9 @@ for (let i = 0; i < 40; i++) {
     email,
     department: dept,
     title,
-    officeHours: `${pick(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])} ${randInt(10, 16)}:00-${randInt(10, 16) + 1}:00, room ${randInt(200, 520)}`,
+    officeHours: `${pick(['Mon', 'Tue', 'Wed', 'Thu', 'Fri'])} ${start}:00-${start + randInt(1, 2)}:00, room ${randInt(200, 520)}`,
   });
 }
-// 45 distinct combos needed? FIRST gives enough combinations; ensure enough unique emails
-// (handled by suffix loop above)
 
 // ---------------------------------------------------------------------------
 // 2. Students (250)
@@ -129,14 +139,14 @@ const students = [];
 const usedStudentEmails = new Set();
 for (let i = 0; i < 250; i++) {
   const first = FIRST[(i * 7 + 3) % FIRST.length];
-  const last = LAST[(i * 11 + 5) % LAST.length];
-  const program = PROGRAMS[i % PROGRAMS.length];
-  const gcode = PROGRAM_CODE[program];
-  const year = 1 + (i % 4);
+  // The extra shift every 120 students avoids repeating the same name pairs.
+  const last = surname(first, LAST[(i * 11 + 5 + Math.floor(i / 120) * 7) % LAST.length]);
+  const program = pickWeighted(PROGRAM_WEIGHTS);
+  const year = pickWeighted(YEAR_WEIGHTS);
   let email = `${first[0].toLowerCase()}${last.toLowerCase()}${101 + i}@univ.edu.kz`;
   while (usedStudentEmails.has(email)) email = `${first[0].toLowerCase()}${last.toLowerCase()}${900 + i}@univ.edu.kz`;
   usedStudentEmails.add(email);
-  const intake = 2026 - year;
+  const intake = 2027 - year; // first-year students entered in autumn 2026
   students.push({
     _id: makeId('02', i),
     studentNo: `STU-${intake}-${String(101 + i).padStart(5, '0')}`,
@@ -144,7 +154,7 @@ for (let i = 0; i < 250; i++) {
     email,
     program,
     year,
-    group: `${gcode}-25${String(1 + ((i + year) % 4)).padStart(2, '0')}`,
+    group: `${PROGRAM_CODE[program]}-${intake % 100}0${randInt(1, 3)}`, // e.g. SE-2501: program, intake year, group number
     createdAt: new Date(Date.UTC(intake, 7, 25, 6, 10, 0)),
   });
 }
@@ -172,7 +182,7 @@ for (const dept of DEPARTMENTS) {
       department: dept,
       semester: SEMESTER,
       credits: pick([3, 4, 4, 5, 5, 6]),
-      description: `${title} — a ${SEMESTER} course for ${dept} students covering the core concepts, weekly practice and a final project.`,
+      description: `A ${SEMESTER} course for ${dept} students covering the core concepts, weekly practice and a final project.`,
       status,
       instructor: { _id: ins._id, fullName: ins.fullName, title: ins.title },
       announcements: [],
@@ -217,7 +227,7 @@ for (const course of courses) {
       _id: makeId('04', assignmentCount++),
       course: { _id: course._id, code: course.code, title: course.title },
       title,
-      description: `${type.charAt(0).toUpperCase() + type.slice(1)} for ${course.title} (${course.code}). Submit your work in the LMS before the deadline.`,
+      description: `${type.charAt(0).toUpperCase() + type.slice(1)} for ${course.code}. Submit your work in the LMS before the deadline.`,
       type,
       maxPoints,
       dueAt,
@@ -278,7 +288,7 @@ for (const course of courses) {
 }
 
 // ---------------------------------------------------------------------------
-// 6. Enrollments (~8 per student, Zipf-weighted popular courses)
+// 6. Enrollments (4–6 per student, Zipf-weighted popular courses)
 // ---------------------------------------------------------------------------
 const publishedCourses = courses.filter((c) => c.status === 'published');
 // Popularity weights: a few popular courses, many rare (Zipf-like 1/rank^0.8)
@@ -295,7 +305,7 @@ const enrollmentByKey = new Map();
 const usedPairs = new Set();
 let enrollmentCount = 0;
 for (const student of students) {
-  const target = randInt(5, 8);
+  const target = randInt(4, 6);
   const chosen = new Set();
   let guard = 0;
   while (chosen.size < target && guard++ < 200) chosen.add(pickCourse());
@@ -359,7 +369,7 @@ for (const enr of enrollments) {
     if (a.status === 'published') submitProb *= 0.35; // early submissions before the deadline
     if (rand() > submitProb) continue;
 
-    const late = rand() < 0.08;
+    const late = a.allowLate && rand() < 0.10; // only where the instructor allows it
     const submittedAt = addDays(a.dueAt, late ? randInt(1, 2) + Math.round(rand() * 10) / 24 : -rand() * 6 - 0.1);
     if (submittedAt.getTime() > REF.getTime()) continue; // not submitted yet
 
@@ -370,7 +380,7 @@ for (const enr of enrollments) {
       status = 'graded';
       score = gradeScore(a.maxPoints);
       gradedAt = addDays(new Date(Math.max(submittedAt.getTime(), a.dueAt.getTime())), randInt(1, 9));
-      if (gradedAt.getTime() > REF.getTime()) gradedAt = addDays(submittedAt, 2);
+      if (gradedAt.getTime() > REF.getTime()) gradedAt = new Date(Math.min(addDays(submittedAt, 2).getTime(), REF.getTime()));
       if (rand() < 0.8) feedback = pick([
         'Good work: the main requirements are met, pay attention to the explanation of the results.',
         'Solid solution. The structure is clear; add more detail to the conclusion next time.',

@@ -9,7 +9,7 @@
   * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html { font-size: 8.8pt; }
   body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 8.8pt; line-height: 1.3; color: #0f172a; margin: 0; }
-  h1, h2, h3 { margin: 0; color: #0f2a5c; }
+  h1, h2, h3 { margin: 0; color: #0f2a5c; break-after: avoid; }
   h2 { font-size: 12pt; margin: 8px 0 3px; padding-bottom: 2px; border-bottom: 1.6px solid #1d4ed8; }
   h3 { font-size: 9.5pt; margin: 5px 0 1px; color: #1e3a8a; }
   p { margin: 3px 0 4px; text-align: justify; }
@@ -45,6 +45,7 @@
   .patterns pre { font-size: 6.6pt; }
   .ai-empty { border: 1px dashed #94a3b8; min-height: 28mm; margin-top: 4px; padding: 6px; color: #94a3b8; font-size: 8pt; }
   .small { font-size: 7.6pt; color: #475569; }
+  .before { break-after: avoid; }
   .avoid { break-inside: avoid; }
 </style>
 </head>
@@ -71,7 +72,7 @@
 <!-- ============================ STEP 1 ============================ -->
 <h2>Step 1. Evaluate the application workload</h2>
 
-<p>The University Learning Platform is a learning management system for one faculty (pilot scope): about 8,000 students, 600 instructors and a small administration team. Students browse the course catalogue, enrol in four to six courses per semester, open assignment pages, submit work and follow their progress on a dashboard; instructors publish assignments and announcements, review submissions and grade them; administrators maintain courses and instructor records. The most frequent actions are reads of the student dashboard and assignment pages, while the heaviest writes are assignment submissions during deadline peaks. The business cares about a responsive dashboard during exam weeks, never losing a submitted file or a grade, and keeping course, student and grade copies consistent across screens. The platform replaces a spreadsheet-based process and must hold roughly 0.5 GB today, growing to about 1.1 GB after one year.</p>
+<p>The University Learning Platform is a learning management system for one faculty (pilot scope): about 8,000 students, 600 instructors and a small administration team. Students browse the course catalogue, enrol in four to six courses per semester, open assignment pages, submit work and follow their progress on a dashboard; instructors publish assignments and announcements, review submissions and grade them; administrators maintain courses and instructor records. The most frequent actions are reads of the student dashboard and assignment pages, while the heaviest writes are assignment submissions during deadline peaks. The business cares about a responsive dashboard during exam weeks, never losing a submitted file or a grade, and keeping course, student and grade copies consistent across screens. The platform replaces a spreadsheet-based process and must hold roughly 0.45 GB today, growing to about 1.3 GB after one year.</p>
 
 <h3>Data size estimates</h3>
 <table>
@@ -79,16 +80,16 @@
     <tr><th style="width:13%">Entity</th><th style="width:11%">Documents today</th><th style="width:12%">After 1 year</th><th style="width:12%">One document</th><th>Reasoning</th></tr>
   </thead>
   <tbody>
-    <tr><td>students</td><td>8,000</td><td>9,500</td><td>~0.55 KB</td><td>One faculty: 4 cohorts × ~2,000 students; about 1,500 new intake per year, graduates are kept.</td></tr>
+    <tr><td>students</td><td>8,000</td><td>10,000</td><td>~0.55 KB</td><td>One faculty: 4 cohorts × ~2,000 students; about 2,000 new students per year, graduates are kept.</td></tr>
     <tr><td>instructors</td><td>600</td><td>650</td><td>~0.4 KB</td><td>Roughly one instructor per 13 students; ~50 new hires per year.</td></tr>
-    <tr><td>courses</td><td>1,200</td><td>1,400</td><td>~2.0 KB</td><td>~200 courses per semester × 6 active semesters. The ~2 KB includes the 5 embedded announcements.</td></tr>
-    <tr><td>assignments</td><td>14,000</td><td>17,000</td><td>~1.1 KB</td><td>~12 assignments per course × 1,200 courses; +12 × ~250 new courses per year.</td></tr>
-    <tr><td>enrollments</td><td>40,000</td><td>50,000</td><td>~1.4 KB</td><td>8,000 students × 5 courses = 40,000 current; completed semesters are kept, so about +10,000 per year.</td></tr>
-    <tr><td>submissions</td><td>300,000</td><td>700,000</td><td>~1.2 KB</td><td>40,000 enrollments × 12 assignments × ~75 % submit ≈ 360,000 per year; the pilot has ~9 months (~300,000) and nothing is deleted.</td></tr>
-    <tr><td>announcements</td><td>30,000</td><td>45,000</td><td>~0.5 KB</td><td>1,200 courses × ~25 announcements per year (about 2 per month); +15,000 per year.</td></tr>
+    <tr><td>courses</td><td>800</td><td>2,400</td><td>~2.0 KB</td><td>The pilot has run one semester with 800 course offerings of ~50 students; two more semesters add 1,600. The ~2 KB includes the 5 embedded announcements.</td></tr>
+    <tr><td>assignments</td><td>8,000</td><td>24,000</td><td>~1.1 KB</td><td>~10 assignments per course offering.</td></tr>
+    <tr><td>enrollments</td><td>40,000</td><td>120,000</td><td>~1.4 KB</td><td>8,000 students × 5 courses = 40,000 per semester; finished semesters are kept, so +80,000 per year.</td></tr>
+    <tr><td>submissions</td><td>300,000</td><td>900,000</td><td>~1.2 KB</td><td>40,000 enrollments × 10 assignments × ~75 % submitted = 300,000 per semester, +600,000 per year; nothing is deleted.</td></tr>
+    <tr><td>announcements</td><td>20,000</td><td>60,000</td><td>~0.5 KB</td><td>~25 announcements per course offering, +40,000 per year.</td></tr>
   </tbody>
 </table>
-<p class="small">Total today ≈ 0.5 GB (submissions 360 MB, enrollments 56 MB, assignments 15 MB, announcements 15 MB, the rest &lt; 10 MB); after one year ≈ 1.1 GB. This easily fits a single local MongoDB Community Server node with a 16 GB disk.</p>
+<p class="small">Total today ≈ 0.45 GB (submissions 360 MB, enrollments 56 MB, announcements 10 MB, assignments 9 MB, the rest &lt; 10 MB); after one year ≈ 1.3 GB (submissions 1,080 MB, enrollments 168 MB). Indexes are extra. This easily fits a single local MongoDB Community Server node.</p>
 
 <h3>Ranked workload</h3>
 <table>
@@ -114,7 +115,7 @@
 
 <!-- ============================ STEP 2 ============================ -->
 <h2>Step 2. Map entities and relationships</h2>
-<p>The domain has seven entities: <b>students</b> (_id, studentNo, fullName, email, program, year, createdAt), <b>instructors</b> (_id, employeeId, fullName, email, department, title, officeHours), <b>courses</b> (_id, code, title, department, semester, credits, status, instructor, enrolledCount, ratingAvg, ratingCount), <b>assignments</b> (_id, course, title, type, maxPoints, dueAt, status, stats), <b>enrollments</b> (_id, student, course, semester, status, currentGrade, progressPct, completedAssignments, recentGrades, enrolledAt), <b>submissions</b> (_id, assignment, course, student, submittedAt, status, content, attachments, score, feedback, gradedBy, gradedAt, attempt) and <b>announcements</b> (_id, course, title, body, author, publishedAt). Figure 1 is the conceptual ERD, independent of MongoDB.</p>
+<p>The domain has seven entities: <b>Student</b>, <b>Instructor</b>, <b>Course</b> (one offering in one semester), <b>Assignment</b>, <b>Enrollment</b> (links one student to one course), <b>Submission</b> and <b>Announcement</b>. Figure 1 is the conceptual ERD with their attributes and relationships. It does not depend on MongoDB: there are no collections, ids or data types in it. The course of a submission is not drawn as a relationship, because it follows from the assignment; the CRD (Figure 2) shows it, because there it is a stored copy.</p>
 
 <section class="landscape">
 <figure>
@@ -126,14 +127,16 @@
 <h3>Embed or reference: decision for every relationship</h3>
 <ul>
   <li><b>instructors 1—N courses (1–4 courses per semester).</b> The instructor name and title are read with every course card and every course page (operations 6 and 4); instructors are occasionally searched by name, but the course catalogue filters by department and semester; an instructor's title or name changes rarely and independently of courses. Because the pair is small, bounded (one instructor per course) and read together, the course <b>embeds an Extended Reference</b> <code>instructor: {_id, fullName, title}</code>; the <code>instructors</code> collection remains the source of truth.</li>
-  <li><b>students N—M courses through enrollments (4–6 per student, 20–150 per course).</b> The dashboard reads a student's enrollments together with the course code and title (operation 1), and the roster reads a course's enrollments together with student number and name (operation 7); the same relationship is queried from both sides independently, 40,000–50,000 rows and growing every semester, and it changes when a student adds or drops a course. Shared, unbounded and independently queried data wins: <b>a separate <code>enrollments</code> collection references both</b> <code>student._id</code> and <code>course._id</code>, carrying small embedded copies of the display fields.</li>
-  <li><b>courses 1—N assignments (5–15 per course; a course runs for years).</b> Assignments are opened and updated on their own (operation 4), collected across courses by deadline and status, and each becomes the parent of hundreds of submissions; the number per course grows every semester. They are queried independently and change often, so they are <b>referenced in their own collection</b>, and each assignment embeds a copy <code>course: {_id, code, title}</code> so an assignment page needs no join.</li>
-  <li><b>assignments 1—N submissions (30–300+ per assignment, millions over time).</b> A submission is written alone (operation 2) and read in lists filtered by assignment, student or course (operations 3, 10, 12); it changes independently (grading happens days later). The data is large, unbounded and never read as part of the assignment document, so submissions are <b>referenced in a separate collection</b>; the assignment document never contains submissions.</li>
-  <li><b>courses 1—N announcements (20–100 per semester, growing over the life of a course).</b> The course page needs only the latest few announcements together with the course (operation 6); the full history is read separately and grows without bound. The history is <b>referenced in <code>announcements</code></b>, while the <b>last 5 are embedded</b> into <code>courses.announcements</code> as a bounded subset (Subset pattern, capped at 5 elements).</li>
-  <li><b>students 1—N enrollments (4–6 active per semester, ~10 rows per student).</b> Enrollments are read by student on the dashboard (operation 1) and retained for past semesters; the row set grows every semester and changes independently of the student profile. They stay <b>referenced in <code>enrollments</code></b>, with an embedded <code>student: {_id, studentNo, fullName}</code> copy used by the roster (operation 7).</li>
-  <li><b>students 1—N submissions (5–15 per semester, ~60–90 over a degree).</b> Submission history is read on its own page (operation 10), never together with the student profile; it is unbounded and changes independently. Submissions <b>reference the student by <code>student._id</code></b> and store the <code>{_id, studentNo, fullName}</code> copy for lists.</li>
+  <li><b>students N—M courses through enrollments (4–6 per student, 20–150 per course).</b> The dashboard reads a student's enrollments together with the course code and title (operation 1), and the roster reads a course's enrollments together with student number and name (operation 7); the same relationship is queried from both sides independently, 40,000 new rows every semester, and it changes when a student adds or drops a course. Shared, unbounded and independently queried data wins: <b>a separate <code>enrollments</code> collection references both</b> <code>student._id</code> and <code>course._id</code>, carrying small embedded copies of the display fields.</li>
+  <li><b>courses 1—N assignments (5–15 per course offering).</b> Assignments are opened and updated on their own (operation 4), collected across courses by deadline and status, and each becomes the parent of up to 120 submissions. They are queried independently and change often, so they are <b>referenced in their own collection</b>, and each assignment embeds a copy <code>course: {_id, code, title}</code> so an assignment page needs no join.</li>
+  <li><b>assignments 1—N submissions (15–120 per assignment, about 600,000 new ones per year).</b> A submission is written alone (operation 2) and read in lists filtered by assignment, student or course (operations 3, 10, 12); it changes independently (grading happens days later). The collection is large and grows without bound, and it is never read as part of the assignment document, so submissions are <b>referenced in a separate collection</b>; the assignment document never contains submissions.</li>
+  <li><b>courses 1—N announcements (20–100 per course offering).</b> The course page needs only the latest few announcements together with the course (operation 6); the full history is read separately and has no fixed limit. The history is <b>referenced in <code>announcements</code></b>, while the <b>last 5 are embedded</b> into <code>courses.announcements</code> as a bounded subset (Subset pattern, capped at 5 elements).</li>
+  <li><b>students 1—N enrollments (4–6 per semester, ~40 over a degree).</b> Enrollments are read by student on the dashboard (operation 1) and retained for past semesters; the row set grows every semester and changes independently of the student profile. They stay <b>referenced in <code>enrollments</code></b>, with an embedded <code>student: {_id, studentNo, fullName}</code> copy used by the roster (operation 7).</li>
+  <li><b>students 1—N submissions (20–60 per semester, ~300 over a degree).</b> Submission history is read on its own page (operation 10), never together with the student profile; it is unbounded and changes independently. Submissions <b>reference the student by <code>student._id</code></b> and store the <code>{_id, studentNo, fullName}</code> copy for lists.</li>
   <li><b>enrollments 1—N recentGrades (subset of the student's submissions, at most 5).</b> The dashboard shows the last five grades with the course card (operation 1); they are small, bounded and change only when a new grade appears. The last five are <b>embedded in <code>enrollments.recentGrades</code></b> (Subset pattern, ≤5) while the full history stays in <code>submissions</code>.</li>
-  <li><b>submissions → courses (denormalized copy, 1—N from the course side).</b> Course analytics and filters use the course of a submission without joining through the assignment (operation 12). The course code and title are copied into every submission as a small <b>embedded reference</b> <code>course: {_id, code, title}</code>, although the authoritative link is <code>assignment → course</code>.</li>
+  <li><b>courses 1—N submissions (75–1,700 per course offering; derived through the assignment).</b> Course analytics and filters use the course of a submission without joining through the assignment (operation 12). The course code and title are copied into every submission as a small <b>embedded reference</b> <code>course: {_id, code, title}</code>, although the authoritative link is <code>assignment → course</code>.</li>
+  <li><b>instructors 1—N announcements (20–400 per semester).</b> The author's name is shown with every announcement (operations 6 and 9), but announcements are found by course and date, not by author; a name changes rarely, while new announcements appear every day. The announcement <b>references the instructor</b> with <code>author: {_id, fullName}</code>; the list is never embedded into the instructor, because it has no limit.</li>
+  <li><b>instructors 1—N submissions (graded work, 100–2,000 per semester).</b> The student sees who graded the work together with the score (operation 10), but nobody reads an instructor together with all graded work; the link is written once, when the grade is set (operation 5). The submission <b>references the instructor</b> with <code>gradedBy: {_id, fullName}</code>, which is absent until the work is graded.</li>
 </ul>
 
 <section class="landscape">
@@ -153,7 +156,7 @@
 <table>
   <tr><th style="width:22%">Field</th><th style="width:12%">BSON type</th><th style="width:6%">Req</th><th>Allowed values / notes</th></tr>
   <tr><td>_id</td><td>ObjectId</td><td>yes</td><td>generated</td></tr>
-  <tr><td>code</td><td>string</td><td>yes</td><td>unique; pattern <code>^[A-Z]{2,4}-\d{3}$</code> (e.g. CS-301)</td></tr>
+  <tr><td>code</td><td>string</td><td>yes</td><td>unique together with <code>semester</code>; pattern <code>^[A-Z]{2,4}-\d{3}$</code> (e.g. CS-301)</td></tr>
   <tr><td>title</td><td>string</td><td>yes</td><td>3–120 characters</td></tr>
   <tr><td>department</td><td>string</td><td>yes</td><td>Computer Science | Mathematics | Physics | Economics | Humanities | Engineering</td></tr>
   <tr><td>semester</td><td>string</td><td>yes</td><td>pattern <code>^\d{4}-(Fall|Spring|Summer)$</code></td></tr>
@@ -166,10 +169,10 @@
   <tr><td>announcements</td><td>array&lt;object&gt;</td><td>no</td><td><b>maxItems 5</b>; latest first; each <code>{_id, title, body, publishedAt}</code>: ObjectId, string ≤120, string ≤2000, date</td></tr>
   <tr><td>enrolledCount</td><td>number</td><td>yes</td><td>integer ≥ 0; computed (kept with <code>$inc</code>, operation 8)</td></tr>
   <tr><td>ratingAvg</td><td>number</td><td>yes</td><td>0–5 (computed)</td></tr>
-  <tr><td>ratingCount</td><td>number</td><td>yes</td><td>integer ≥ 1</td></tr>
+  <tr><td>ratingCount</td><td>number</td><td>yes</td><td>integer ≥ 0; 0 while nobody has rated the course</td></tr>
   <tr><td>updatedAt</td><td>date</td><td>yes</td><td></td></tr>
 </table>
-<p class="meta-line"><b>Used by:</b> ops 4, 6, 11 (and catalogue cards read the copy inside enrollments on op 1) · <b>Indexes:</b> <code>{code: 1}</code> unique; <code>{department: 1, semester: 1, status: 1}</code> (op 6); <code>{"instructor._id": 1}</code> (instructor's courses, op 11).</p>
+<p class="meta-line"><b>Used by:</b> ops 4, 6, 11 (and catalogue cards read the copy inside enrollments on op 1) · <b>Indexes:</b> <code>{code: 1, semester: 1}</code> unique (the same code runs again next semester); <code>{department: 1, semester: 1, status: 1}</code> (op 6); <code>{"instructor._id": 1}</code> (instructor's courses, op 11).</p>
 <p class="meta-line"><b>Growth check:</b> the only array is <code>announcements</code>, hard-capped at 5 elements and updated with <code>$push: {$each: [...], $sort: {publishedAt: -1}, $slice: 5}</code>; older announcements live in the <code>announcements</code> collection. A course document stays ≈2 KB for its whole life, far below 16 MB.</p>
 <pre>{{SAMPLE_courses}}</pre>
 </div>
@@ -186,8 +189,8 @@
   <tr><td>year</td><td>number</td><td>yes</td><td>integer, 1–5</td></tr>
   <tr><td>createdAt</td><td>date</td><td>yes</td><td>account creation date</td></tr>
 </table>
-<p class="meta-line"><b>Used by:</b> ops 1, 7, 11 · <b>Indexes:</b> <code>{studentNo: 1}</code> unique; <code>{email: 1}</code> unique (login/lookup); <code>{program: 1, year: 1}</code> (admin filters).</p>
-<p class="meta-line"><b>Growth check:</b> no embedded arrays; growth is by new documents (≈1,500 per year, 0.55 KB each). The collection is the source of truth for names copied into enrollments and submissions; a name correction is operation 11.</p>
+<p class="meta-line"><b>Used by:</b> ops 1, 7, 11 · <b>Indexes:</b> <code>{studentNo: 1}</code> unique; <code>{email: 1}</code> unique (login).</p>
+<p class="meta-line"><b>Growth check:</b> no embedded arrays; growth is by new documents (≈2,000 per year, 0.55 KB each). The collection is the source of truth for names copied into enrollments and submissions; a name correction is operation 11.</p>
 <pre>{{SAMPLE_students}}</pre>
 </div>
 
@@ -203,8 +206,8 @@
   <tr><td>title</td><td>string</td><td>yes</td><td>Professor | Associate Professor | Senior Lecturer | Lecturer | Assistant</td></tr>
   <tr><td>officeHours</td><td>string</td><td>no</td><td>≤ 120 characters</td></tr>
 </table>
-<p class="meta-line"><b>Used by:</b> ops 4, 6, 11 · <b>Indexes:</b> <code>{employeeId: 1}</code> unique; <code>{email: 1}</code> unique; <code>{department: 1}</code>.</p>
-<p class="meta-line"><b>Growth check:</b> no arrays; +50 documents per year. The instructor name/title is copied into courses; a rename is operation 11.</p>
+<p class="meta-line"><b>Used by:</b> ops 4, 6, 11 · <b>Indexes:</b> <code>{employeeId: 1}</code> unique; <code>{email: 1}</code> unique.</p>
+<p class="meta-line"><b>Growth check:</b> no arrays; +50 documents per year. The name is copied into courses, announcements and graded submissions; a correction is operation 11.</p>
 <pre>{{SAMPLE_instructors}}</pre>
 </div>
 
@@ -224,14 +227,15 @@
   <tr><td>status</td><td>string</td><td>yes</td><td>draft | published | closed</td></tr>
   <tr><td>allowLate</td><td>bool</td><td>yes</td><td></td></tr>
   <tr><td>stats.submissionCount</td><td>number</td><td>yes</td><td>integer ≥ 0; computed with <code>$inc</code> on every submission</td></tr>
+  <tr><td>stats.avgScore</td><td>number</td><td>no</td><td>0–200; computed when a submission is graded, absent before the first grade</td></tr>
   <tr><td>createdAt</td><td>date</td><td>yes</td><td></td></tr>
 </table>
-<p class="meta-line"><b>Used by:</b> ops 2, 3, 4, 5, 12 · <b>Indexes:</b> <code>{"course._id": 1, dueAt: 1}</code> (assignment list of a course, op 4); <code>{status: 1, dueAt: 1}</code> (upcoming deadlines).</p>
-<p class="meta-line"><b>Growth check:</b> no arrays; growth is by new documents (+3,000 per year). Submissions are never embedded, so the document stays ≈1.1 KB; <code>stats</code> holds fixed scalar counters.</p>
+<p class="meta-line"><b>Used by:</b> ops 2, 3, 4, 5, 12 · <b>Indexes:</b> <code>{"course._id": 1, dueAt: 1}</code> (assignments of a course by deadline, ops 4 and 12).</p>
+<p class="meta-line"><b>Growth check:</b> no arrays; growth is by new documents (+16,000 per year). Submissions are never embedded, so the document stays ≈1.1 KB; <code>stats</code> holds fixed scalar counters.</p>
 <pre>{{SAMPLE_assignments}}</pre>
 </div>
 
-<div class="coll">
+<div class="coll" style="break-before: page">
 <h3>enrollments</h3>
 <table>
   <tr><th style="width:22%">Field</th><th style="width:12%">BSON type</th><th style="width:6%">Req</th><th>Allowed values / notes</th></tr>
@@ -245,11 +249,11 @@
   <tr><td>currentGrade</td><td>number</td><td>yes</td><td>0–100, weighted average of graded work</td></tr>
   <tr><td>progressPct</td><td>number</td><td>yes</td><td>0–100, completed / total assignments of the course</td></tr>
   <tr><td>completedAssignments</td><td>number</td><td>yes</td><td>integer ≥ 0</td></tr>
-  <tr><td>recentGrades</td><td>array&lt;object&gt;</td><td>no</td><td><b>maxItems 5</b>; each <code>{assignmentId ObjectId, title string, score number, maxPoints number ≥1, submittedAt date}</code></td></tr>
+  <tr><td>recentGrades</td><td>array&lt;object&gt;</td><td>yes</td><td><b>maxItems 5</b>, may be empty; each <code>{assignmentId ObjectId, title string, score number, maxPoints number ≥1, submittedAt date}</code></td></tr>
   <tr><td>enrolledAt</td><td>date</td><td>yes</td><td></td></tr>
 </table>
 <p class="meta-line"><b>Used by:</b> ops 1, 7, 8, 12 · <b>Indexes:</b> <code>{"student._id": 1, "course._id": 1}</code> unique (one enrollment per pair, op 8); <code>{"student._id": 1, status: 1}</code> (dashboard, op 1); <code>{"course._id": 1, status: 1}</code> (roster, op 7).</p>
-<p class="meta-line"><b>Growth check:</b> <code>recentGrades</code> is hard-capped at 5 and maintained with <code>$push: {$each: [...], $sort: {submittedAt: -1}, $slice: 5}</code>; the full history is in <code>submissions</code>. Each row ≈1.4 KB; ≈10,000 new rows per year ≈ 14 MB. One row per student-course pair, so the document never grows with the number of grades.</p>
+<p class="meta-line"><b>Growth check:</b> <code>recentGrades</code> is hard-capped at 5 and maintained with <code>$push: {$each: [...], $sort: {submittedAt: -1}, $slice: 5}</code>; the full history is in <code>submissions</code>. Each row ≈1.4 KB; ≈80,000 new rows per year ≈ 112 MB. One row per student-course pair, so the document never grows with the number of grades.</p>
 <pre>{{SAMPLE_enrollments}}</pre>
 </div>
 
@@ -274,8 +278,8 @@
   <tr><td>gradedAt</td><td>date</td><td>no</td><td>absent until graded</td></tr>
   <tr><td>attempt</td><td>number</td><td>yes</td><td>integer, 1–3</td></tr>
 </table>
-<p class="meta-line"><b>Used by:</b> ops 2, 3, 5, 10, 12 · <b>Indexes:</b> <code>{"assignment._id": 1, status: 1, score: -1}</code> (grading queue, op 3); <code>{"student._id": 1, submittedAt: -1}</code> (submission history, op 10); <code>{"course._id": 1, submittedAt: -1}</code> (course analytics, op 12); <code>{submittedAt: -1}</code> (recent activity/admin).</p>
-<p class="meta-line"><b>Growth check:</b> this is the unbounded collection: +360,000 documents per year, so it is kept separate and nothing is embedded into assignments, students or courses. Arrays inside a document are bounded (<code>attachments</code> ≤ 5); a document is ≈1.2 KB and never grows, so 16 MB is out of reach (it would take ≈13,000 documents, not one). Old semesters can be archived by <code>submittedAt</code> without touching the current model.</p>
+<p class="meta-line"><b>Used by:</b> ops 2, 3, 5, 10, 12 · <b>Indexes:</b> <code>{"assignment._id": 1, status: 1, submittedAt: 1}</code> (grading queue, oldest first, op 3); <code>{"student._id": 1, submittedAt: -1}</code> (submission history, op 10); <code>{"course._id": 1, submittedAt: -1}</code> (submissions of one course, ops 11 and 12).</p>
+<p class="meta-line"><b>Growth check:</b> this is the unbounded collection: +600,000 documents per year, so it is kept separate and nothing is embedded into assignments, students or courses. Arrays inside a document are bounded (<code>attachments</code> ≤ 5); a document is ≈1.2 KB and never grows, so 16 MB is out of reach. Old semesters can be archived by <code>submittedAt</code> without touching the current model.</p>
 <pre>{{SAMPLE_submissions}}</pre>
 </div>
 
@@ -292,8 +296,8 @@
   <tr><td>author.fullName</td><td>string</td><td>yes</td><td>embedded copy</td></tr>
   <tr><td>publishedAt</td><td>date</td><td>yes</td><td></td></tr>
 </table>
-<p class="meta-line"><b>Used by:</b> ops 6, 9, 11 · <b>Indexes:</b> <code>{"course._id": 1, publishedAt: -1}</code> (full history of a course); <code>{publishedAt: -1}</code> (recent announcements feed).</p>
-<p class="meta-line"><b>Growth check:</b> full history grows by ≈15,000 documents per year at 0.5 KB each; no arrays. Only the last 5 entries are copied into <code>courses.announcements</code>, so the copy can never grow past five elements.</p>
+<p class="meta-line"><b>Used by:</b> ops 6, 9, 11 · <b>Indexes:</b> <code>{"course._id": 1, publishedAt: -1}</code> (full history of a course, newest first).</p>
+<p class="meta-line"><b>Growth check:</b> full history grows by ≈40,000 documents per year at 0.5 KB each; no arrays. Only the last 5 entries are copied into <code>courses.announcements</code>, so the copy can never grow past five elements.</p>
 <pre>{{SAMPLE_announcements}}</pre>
 </div>
 
@@ -301,31 +305,31 @@
 <h2>Step 4. Apply design patterns</h2>
 
 <h3>Pattern 1 — Extended Reference (submissions)</h3>
-<p class="small"><b>Before</b> — a submission stores only parent ids; the grading queue (operation 3) needs three extra lookups to show a row:</p>
+<p class="small before"><b>Before</b> — a submission stores only parent ids; the grading queue (operation 3) needs three extra lookups to show a row:</p>
 <pre>{ "_id": ObjectId("…401"), "assignmentId": ObjectId("…201"), "courseId": ObjectId("…701"),
   "studentId": ObjectId("…011"), "submittedAt": ISODate("2026-10-11T18:42:00Z"),
   "status": "graded", "score": 88 }
 // assignments.find + courses.find + students.find for every page of the queue</pre>
-<p class="small"><b>After</b> — the submission carries small read-only copies of what the queue displays:</p>
+<p class="small before"><b>After</b> — the submission carries small read-only copies of what the queue displays:</p>
 <pre>{ "_id": ObjectId("…401"),
   "assignment": { "_id": ObjectId("…201"), "title": "Normalization and Schema Design",
                   "maxPoints": 100, "dueAt": ISODate("2026-10-12T21:59:00Z") },
   "course": { "_id": ObjectId("…701"), "code": "CS-301", "title": "Database Systems" },
   "student": { "_id": ObjectId("…011"), "studentNo": "STU-2024-00101", "fullName": "Dias Nurgaliyev" },
   "submittedAt": ISODate("2026-10-11T18:42:00Z"), "status": "graded", "score": 88 }</pre>
-<p class="small"><b>Operation improved:</b> 3 (grading queue) and 10 (submission history) become one indexed <code>find</code> on <code>submissions</code>. <b>Price:</b> duplicated data — renaming a course or correcting a student name (op 11) must update all copies with <code>updateMany</code>; if the second update fails, copies disagree until the documented repair query is re-run, which is why the rename is rare (5/day) and handled by a dedicated script.</p>
+<p class="small"><b>Operation improved:</b> 3 (grading queue) and 10 (submission history) become one indexed <code>find</code> on <code>submissions</code>. <b>Price:</b> duplicated data — renaming a course or correcting a student name (op 11) must update all copies with <code>updateMany</code>; if a later update fails, some copies keep the old name until the script is run again. This is acceptable because a rename is rare (5/day).</p>
 
 <h3>Pattern 2 — Subset (announcements in courses)</h3>
-<p class="small"><b>Before</b> — <code>courses.announcements</code> holds every announcement ever posted (20–100 per semester): every course read scans an ever-growing array and the document keeps being rewritten.</p>
+<p class="small before"><b>Before</b> — <code>courses.announcements</code> holds every announcement ever posted (20–100 per semester): every course read scans an ever-growing array and the document keeps being rewritten.</p>
 <pre>{ "_id": ObjectId("…701"), "code": "CS-301", "title": "Database Systems",
   "announcements": [ {…30 older announcements…}, {…latest…} ] }   // grows without bound</pre>
-<p class="small"><b>After</b> — only the latest 5 stay in the course; the full history is in the <code>announcements</code> collection:</p>
+<p class="small before"><b>After</b> — only the latest 5 stay in the course; the full history is in the <code>announcements</code> collection:</p>
 <pre>// courses document
 "announcements": [
   { "_id": ObjectId("…502"), "title": "Midterm covers Weeks 1-7", "body": "…",
-    "publishedAt": ISODate("2026-11-16T09:00:00Z") },
+    "publishedAt": ISODate("2026-10-19T09:00:00Z") },
   { "_id": ObjectId("…501"), "title": "Lab 4 moved to Thursday", "body": "…",
-    "publishedAt": ISODate("2026-11-02T07:45:00Z") }
+    "publishedAt": ISODate("2026-10-05T07:45:00Z") }
 ]   // at most 5, newest first
 // on publish (operation 9):
 db.announcements.insertOne(newAnnouncement);
@@ -335,30 +339,31 @@ db.courses.updateOne({ _id: newAnnouncement.course._id }, {
 <p class="small"><b>Operation improved:</b> 6 (catalogue/course card with the latest announcements) always reads a ≈2 KB document; operation 9 keeps the array at five entries. <b>Price:</b> the five entries are duplicated from <code>announcements</code>; publishing performs two writes, and if the second fails the course card lags behind the history until the retry runs. The full history remains the source of truth.</p>
 
 <h3>Pattern 3 — Computed (assignment stats and enrollment progress)</h3>
-<p class="small"><b>Before</b> — every analytics request (operation 12) and every dashboard refresh (operation 1) recomputes counts and averages from submissions:</p>
+<p class="small before"><b>Before</b> — every analytics request (operation 12) and every dashboard refresh (operation 1) recomputes counts and averages from submissions:</p>
 <pre>db.submissions.aggregate([
   { $match: { "assignment._id": ObjectId("…201"), status: "graded" } },
   { $group: { _id: null, avgScore: { $avg: "$score" }, count: { $sum: 1 } } }
-])   // scans 30–300+ submissions on every page view</pre>
-<p class="small"><b>After</b> — the counters are stored and maintained on the writes that change them (operations 2 and 5):</p>
+])   // reads 15–120 submissions on every page view</pre>
+<p class="small before"><b>After</b> — the counters are stored and maintained on the writes that change them (operations 2 and 5):</p>
 <pre>// assignment document carries: "stats": { "submissionCount": 38, "avgScore": 76.4 }
 // on submit (op 2):      db.assignments.updateOne({ _id: aId }, { $inc: { "stats.submissionCount": 1 } });
 // on grade (op 5):       recompute avgScore from the graded submissions of the assignment,
 //                        then db.enrollments.updateOne({ "student._id": sId, "course._id": cId },
-//                          { $inc: { completedAssignments: 1 }, $set: { currentGrade: 84.5, progressPct: 62 } });</pre>
-<p class="small"><b>Operation improved:</b> 12 (analytics) and 1 (dashboard) become single-document reads; the grading queue never aggregates. <b>Price:</b> every submission and every grade performs an additional write, and a failed second write can leave a counter slightly behind. The counters are derivable, so a nightly rebuild from <code>submissions</code> restores them; the drift is bounded and acceptable for a dashboard, while the source of truth (the submission document) is always written first.</p>
+//                          { $inc: { completedAssignments: 1 }, $set: { currentGrade: 85.9, progressPct: 63 } });
+//                        and $push the grade into recentGrades (newest 5)</pre>
+<p class="small"><b>Operation improved:</b> 12 (analytics) and 1 (dashboard) read stored values instead of recomputing them; the grading queue never aggregates. <b>Price:</b> every submission and every grade performs an additional write, and a failed second write can leave a counter slightly behind. The counters are derivable, so a nightly rebuild from <code>submissions</code> restores them; the drift is bounded and acceptable for a dashboard, while the source of truth (the submission document) is always written first.</p>
 
 <!-- ============================ STEP 5 ============================ -->
 <h2>Step 5. Evaluate the model</h2>
 
 <h3>Queries for the three most important operations</h3>
-<p class="small"><b>Operation 1 — student dashboard</b> (150/s peak): one <code>find</code> on <code>enrollments</code>, no join; the course title and the last grades are already in the row.</p>
+<p class="small before"><b>Operation 1 — student dashboard</b> (150/s peak): one <code>find</code> on <code>enrollments</code>, no join; the course title and the last grades are already in the row.</p>
 <pre>db.enrollments.find(
   { "student._id": ObjectId("6718a1c2d4e5f60123456011"), status: "active" },
   { _id: 0, "course.code": 1, "course.title": 1, progressPct: 1, currentGrade: 1,
     "recentGrades.title": 1, "recentGrades.score": 1, "recentGrades.maxPoints": 1 }
 ).sort({ currentGrade: -1 });</pre>
-<p class="small"><b>Operation 2 — submit an assignment</b> (80/s peak): one durable <code>insertOne</code> of a self-contained document; the derived counter is incremented afterwards.</p>
+<p class="small before"><b>Operation 2 — submit an assignment</b> (80/s peak): one durable <code>insertOne</code> of a self-contained document; the derived counter is incremented afterwards.</p>
 <pre>db.submissions.insertOne({
   assignment: { _id: ObjectId("6718a1c2d4e5f60123456201"),
     title: "Normalization and Schema Design", maxPoints: 100,
@@ -372,32 +377,32 @@ db.courses.updateOne({ _id: newAnnouncement.course._id }, {
 });
 // followed by: db.assignments.updateOne({ _id: ObjectId("…201") },
 //   { $inc: { "stats.submissionCount": 1 } });</pre>
-<p class="small"><b>Operation 3 — instructor grading queue</b> (30/s): one <code>find</code> on <code>submissions</code>, filtering an embedded field and using the compound index.</p>
+<p class="small before"><b>Operation 3 — instructor grading queue</b> (30/s): one <code>find</code> on <code>submissions</code>, filtering an embedded field and using the compound index.</p>
 <pre>db.submissions.find(
   { "assignment._id": ObjectId("6718a1c2d4e5f60123456201"),
     status: { $in: ["submitted", "late"] } },
   { _id: 0, "student.studentNo": 1, "student.fullName": 1, submittedAt: 1,
     status: 1, attachments: 1 }
 ).sort({ submittedAt: 1 }).limit(50);</pre>
-<p>All three top operations are served by a single collection and a single document per result; none needs a <code>$lookup</code> across three collections. Only the rare replica-maintenance operations (rename, analytics rebuild) touch several collections.</p>
+<p>All three top operations are served by a single collection and a single document per result; none needs a <code>$lookup</code> across three collections. Only the rare maintenance operations (rename, rebuild of the counters) touch several collections.</p>
 
 <h3>Why the ERD entities became these collections</h3>
 <table>
   <thead><tr><th style="width:15%">ERD entity</th><th style="width:30%">In the CRD</th><th>Reason from the workload</th></tr></thead>
   <tbody>
     <tr><td>students</td><td>collection <code>students</code> + copies in enrollments/submissions</td><td>Independent source of truth; read alone, copied where a list would otherwise join.</td></tr>
-    <tr><td>instructors</td><td>collection <code>instructors</code> + embedded copy in courses</td><td>Read with every course (op 6); small and rarely changed, so the copy lives in the course.</td></tr>
-    <tr><td>courses</td><td>collection <code>courses</code> + snapshots elsewhere + last 5 announcements</td><td>Shared by 40,000 enrollments; bounded recent announcements are read together with it.</td></tr>
+    <tr><td>instructors</td><td>collection <code>instructors</code> + copies in courses, announcements and graded submissions</td><td>Read with every course (op 6); small and rarely changed, so the copy lives in the course.</td></tr>
+    <tr><td>courses</td><td>collection <code>courses</code> + snapshots elsewhere + last 5 announcements</td><td>Shared by 20–150 enrollments each; bounded recent announcements are read together with it.</td></tr>
     <tr><td>assignments</td><td>collection <code>assignments</code> + snapshot in submissions</td><td>Owned by a course but queried on its own and grows every semester.</td></tr>
-    <tr><td>enrollments</td><td>collection <code>enrollments</code> (N—M link, kept history)</td><td>Millions of grade rows would violate 16 MB if embedded; queried from both sides.</td></tr>
-    <tr><td>submissions</td><td>collection <code>submissions</code></td><td>Unbounded stream (+360,000/year); must never be lost; read in many different orders.</td></tr>
+    <tr><td>enrollments</td><td>collection <code>enrollments</code> (N—M link, kept history)</td><td>Queried from both sides (student and course); embedding it in one side would make the other read slow.</td></tr>
+    <tr><td>submissions</td><td>collection <code>submissions</code></td><td>Unbounded stream (+600,000/year); must never be lost; read in many different orders.</td></tr>
     <tr><td>announcements</td><td>collection <code>announcements</code> + subset in courses</td><td>Full history grows; only the newest five are read with the course.</td></tr>
   </tbody>
 </table>
 
 <h3>Comparison with a relational design, advantages and costs</h3>
 <p>In a normalized relational schema the same seven entities would be seven tables. The three most important screens would then be joins: the dashboard would join <code>enrollments</code>, <code>courses</code> and a <code>recent_grades</code> table (or aggregate <code>submissions</code>), the grading queue would join <code>submissions</code>, <code>students</code>, <code>assignments</code> and <code>courses</code>, and the catalogue would join <code>courses</code>, <code>instructors</code> and <code>course_announcements</code>. At 150 dashboard reads per second this is three to four index lookups per request and no way to make the row self-contained without denormalizing anyway. The document model keeps the same entities as collections for the master data (<code>students</code>, <code>instructors</code>, <code>courses</code>, <code>assignments</code>), the relationship (<code>enrollments</code>) and the unbounded streams (<code>submissions</code>, <code>announcements</code>), and moves exactly the bounded, read-together fragments into the parent document: one instructor descriptor in a course, five announcements, five recent grades and the display fields of parents inside the child. <b>Advantages gained:</b> single-document reads for operations 1, 3, 4, 10 (no joins on the hottest paths); single-document atomic writes for a submission and a grade; every submission carries its own assignment and course snapshot, so a grade list stays readable without reading the course or assignment collections; validators written once per collection can enforce the shape of every copy. <b>Costs accepted:</b> duplicated titles, names, deadlines and five-item subsets; updates of copies (operation 11) touch several collections and are not atomic without a multi-document transaction, so a failure between two <code>updateMany</code> calls leaves temporary inconsistency that a repair script fixes; the computed counters can drift and need a rebuild; every collection needs its own validator and index maintenance. These costs fall on rare operations (5 renames a day, 50 analytics requests a day), while the savings fall on the hottest reads.</p>
-<p><b>Chosen approach: "a bit of both".</b> The platform stores about 0.5 GB today and about 1.1 GB after a year and peaks at roughly 150 reads/s and 80 writes/s — large enough that three or four joins on every dashboard refresh would hurt, but not an extreme real-time system that would justify duplicating every entity everywhere (the most performant approach) or, conversely, a tiny catalogue where a fully normalized model would be simpler. References are kept for shared master data and unbounded streams; bounded copies, subsets and a few counters are embedded where the workload reads them together. This keeps the top three operations to one document read or write while leaving the source of truth for every entity in exactly one collection.</p>
+<p><b>Chosen approach: "a bit of both".</b> The platform stores about 0.45 GB today and about 1.3 GB after a year and peaks at roughly 150 reads/s and 80 writes/s — large enough that three or four joins on every dashboard refresh would hurt, but not an extreme real-time system that would justify duplicating every entity everywhere (the most performant approach) or, conversely, a tiny catalogue where a fully normalized model would be simpler. References are kept for shared master data and unbounded streams; bounded copies, subsets and a few counters are embedded where the workload reads them together. This keeps the top three operations to one document read or write while leaving the source of truth for every entity in exactly one collection.</p>
 
 <!-- ============================ AI USAGE ============================ -->
 <h2>AI usage</h2>

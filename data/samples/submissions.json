@@ -18,12 +18,12 @@
   },
   "submittedAt": { "$date": "2026-10-11T18:42:00Z" },
   "status": "graded",
-  "content": "The library schema is normalized to 3NF in the attached PDF; the MongoDB model keeps loans as a separate collection and embeds a small book snapshot in each loan.",
+  "content": "The university schema is normalized to 3NF in the attached PDF; the MongoDB model keeps enrollments as a separate collection and embeds a small course copy in each enrollment.",
   "attachments": [
     "https://lms.univ.edu.kz/files/cs301/hw1/dias_nurgaliyev_hw1.pdf"
   ],
   "score": 88,
-  "feedback": "Correct 3NF decomposition. Explain why reader copies are not embedded in the loan document.",
+  "feedback": "Correct 3NF decomposition. Explain why submissions are not embedded in the assignment document.",
   "gradedBy": {
     "_id": { "$oid": "6718a1c2d4e5f60123456001" },
     "fullName": "Dr. Aigerim Sarsenova"

@@ -1,3 +1,3 @@
 {"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}
-{"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}
-{"_id":{"$oid":"6718a1c2d4e5f6010600014d"},"status":"graded","gradedAt":{"$date":"2026-12-10T12:00:00Z"},"gradedBy":{"fullName":"Dr. Dias Beketov"},"score":47}
+{"student":{"fullName":"Meruyert Dautova"},"currentGrade":80.7,"progressPct":70,"completedAssignments":7,"recentGrades":[{"title":"Course Project: Proposal — CS-101","score":74},{"title":"Midterm Exam — CS-101","score":99.8},{"title":"Lab 5: Build and Test — CS-101","score":47},{"title":"Homework 4: Applied Problems — CS-101","score":87.4},{"title":"Quiz 3: Intermediate Topics — CS-101","score":16.2}]}
+{"title":"Lab 5: Build and Test — CS-101","stats":{"submissionCount":114,"avgScore":38.4}}

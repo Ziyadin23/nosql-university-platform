@@ -1,6 +1,6 @@
 REJECTED INSERT 1: Document failed validation
 {
- "failingDocumentId": "6b3501a67a4490f2166b7672",
+ "failingDocumentId": "6b35063f2b02d3e9e5d3c296",
  "details": {
   "operatorName": "$jsonSchema",
   "schemaRulesNotSatisfied": [
@@ -18,37 +18,37 @@ REJECTED INSERT 1: Document failed validation
         "reason": "array did not match specified length",
         "consideredValue": [
          {
-          "_id": "6b3501a67a4490f2166b766c",
+          "_id": "6b35063f2b02d3e9e5d3c290",
           "title": "Announcement 1",
           "body": "Body of announcement 1",
           "publishedAt": "2026-11-01T09:00:00.000Z"
          },
          {
-          "_id": "6b3501a67a4490f2166b766d",
+          "_id": "6b35063f2b02d3e9e5d3c291",
           "title": "Announcement 2",
           "body": "Body of announcement 2",
           "publishedAt": "2026-11-02T09:00:00.000Z"
          },
          {
-          "_id": "6b3501a67a4490f2166b766e",
+          "_id": "6b35063f2b02d3e9e5d3c292",
           "title": "Announcement 3",
           "body": "Body of announcement 3",
           "publishedAt": "2026-11-03T09:00:00.000Z"
          },
          {
-          "_id": "6b3501a67a4490f2166b766f",
+          "_id": "6b35063f2b02d3e9e5d3c293",
           "title": "Announcement 4",
           "body": "Body of announcement 4",
           "publishedAt": "2026-11-04T09:00:00.000Z"
          },
          {
-          "_id": "6b3501a67a4490f2166b7670",
+          "_id": "6b35063f2b02d3e9e5d3c294",
           "title": "Announcement 5",
           "body": "Body of announcement 5",
           "publishedAt": "2026-11-05T09:00:00.000Z"
          },
          {
-          "_id": "6b3501a67a4490f2166b7671",
+          "_id": "6b35063f2b02d3e9e5d3c295",
           "title": "Announcement 6",
           "body": "Body of announcement 6",
           "publishedAt": "2026-11-06T09:00:00.000Z"
@@ -65,7 +65,7 @@ REJECTED INSERT 1: Document failed validation
 }
 REJECTED INSERT 2: Document failed validation
 {
- "failingDocumentId": "6b3501a67a4490f2166b7673",
+ "failingDocumentId": "6b35063f2b02d3e9e5d3c297",
  "details": {
   "operatorName": "$jsonSchema",
   "schemaRulesNotSatisfied": [
@@ -103,6 +103,31 @@ REJECTED INSERT 2: Document failed validation
       ]
      }
     ]
+   }
+  ]
+ }
+}
+REJECTED INSERT 3: Document failed validation
+{
+ "failingDocumentId": "6b35063f2b02d3e9e5d3c298",
+ "details": {
+  "operatorName": "$and",
+  "clausesNotSatisfied": [
+   {
+    "index": 1,
+    "details": {
+     "operatorName": "$expr",
+     "specifiedAs": {
+      "$expr": {
+       "$lte": [
+        "$score",
+        "$assignment.maxPoints"
+       ]
+      }
+     },
+     "reason": "expression did not match",
+     "expressionResult": false
+    }
    }
   ]
  }

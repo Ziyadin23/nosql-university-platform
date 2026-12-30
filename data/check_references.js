@@ -1,12 +1,14 @@
 // Referential integrity check: every reference must point to an existing document.
 // Run:  mongosh "$MONGODB_URI" --file data/check_references.js
-// Each check is a $lookup followed by a count of documents with an empty match.
+// Each check is a $lookup followed by a count of references with an empty match.
+// References inside an array are unwound first, so every array element is checked.
 
 const appDb = process.env.MONGODB_DB ? db.getSiblingDB(process.env.MONGODB_DB) : db;
 
-function orphans(collection, localField, foreignCollection, foreignField, preMatch) {
-  const pipeline = [];
-  if (preMatch) pipeline.push({ $match: preMatch });
+function orphans(collection, localField, foreignCollection, foreignField, unwind) {
+  // Skip documents without the reference (for example a submission that is not graded yet).
+  const pipeline = [{ $match: { [localField]: { $exists: true } } }];
+  if (unwind) pipeline.push({ $unwind: "$" + unwind });
   const res = appDb.getCollection(collection).aggregate([
     ...pipeline,
     { $lookup: { from: foreignCollection, localField: localField, foreignField: foreignField, as: "ref" } },
@@ -25,14 +27,16 @@ const checks = [
   ["submissions.course._id -> courses", "submissions", "course._id", "courses", "_id"],
   ["submissions.student._id -> students", "submissions", "student._id", "students", "_id"],
   ["announcements.course._id -> courses", "announcements", "course._id", "courses", "_id"],
-  ["courses.announcements._id -> announcements", "courses", "announcements._id", "announcements", "_id"],
-  ["enrollments.recentGrades.assignmentId -> assignments", "enrollments", "recentGrades.assignmentId", "assignments", "_id", { "recentGrades.0": { $exists: true } }],
+  ["courses.announcements._id -> announcements", "courses", "announcements._id", "announcements", "_id", "announcements"],
+  ["enrollments.recentGrades.assignmentId -> assignments", "enrollments", "recentGrades.assignmentId", "assignments", "_id", "recentGrades"],
+  ["announcements.author._id -> instructors", "announcements", "author._id", "instructors", "_id"],
+  ["submissions.gradedBy._id -> instructors", "submissions", "gradedBy._id", "instructors", "_id"]
 ];
 
 let total = 0;
-print("Reference check (orphans = documents whose $lookup found nothing):");
-for (const [label, coll, local, foreign, ffield, preMatch] of checks) {
-  const n = orphans(coll, local, foreign, ffield, preMatch);
+print("Reference check (orphans = references whose $lookup found nothing):");
+for (const [label, coll, local, foreign, ffield, unwind] of checks) {
+  const n = orphans(coll, local, foreign, ffield, unwind);
   total += n;
   print("  " + String(n).padStart(5) + "  " + label);
 }

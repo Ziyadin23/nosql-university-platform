@@ -1,11 +1,11 @@
 // Op 8 — Enrol in a course (insertMany + $inc).
-// Business question: three students enrol in HUM-102 (History of Kazakhstan);
+// Business question: three students enrol in HUM-105 (Sociology);
 // all three enrollments are inserted in one bulk write and the course's
 // active-student counter grows by three.
 const enrolledAt = new Date("2026-12-10T12:00:00Z");
-const course = { _id: ObjectId("6718a1c2d4e5f60103000039"), code: "HUM-102", title: "History of Kazakhstan" };
+const course = { _id: ObjectId("6718a1c2d4e5f6010300003c"), code: "HUM-105", title: "Sociology" };
 const students = [
-  { _id: ObjectId("6718a1c2d4e5f60102000000"), studentNo: "STU-2025-00101", fullName: "Aruzhan Kassenov" },
+  { _id: ObjectId("6718a1c2d4e5f60102000000"), studentNo: "STU-2023-00101", fullName: "Aruzhan Kassenova" },
   { _id: ObjectId("6718a1c2d4e5f60102000001"), studentNo: "STU-2024-00102", fullName: "Temirlan Tolegenov" },
   { _id: ObjectId("6718a1c2d4e5f60102000002"), studentNo: "STU-2023-00103", fullName: "Tomiris Amangeldi" }
 ];

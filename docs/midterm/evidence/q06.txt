@@ -1,8 +1,8 @@
-{"currentGrade":87.3,"studentNo":"STU-2023-00307","fullName":"Aidana Baimukhanova","email":"abaimukhanova307@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
-{"currentGrade":78.1,"studentNo":"STU-2023-00187","fullName":"Aidana Baimukhanova","email":"abaimukhanova187@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
-{"currentGrade":74.3,"studentNo":"STU-2023-00347","fullName":"Aidana Rakhimova","email":"arakhimova347@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
-{"currentGrade":79,"studentNo":"STU-2023-00107","fullName":"Aidana Rakhimova","email":"arakhimova107@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
-{"currentGrade":92.4,"studentNo":"STU-2023-00227","fullName":"Aidana Rakhimova","email":"arakhimova227@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
-{"currentGrade":78.7,"studentNo":"STU-2023-00147","fullName":"Aidana Zhumatov","email":"azhumatov147@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
-{"currentGrade":77.6,"studentNo":"STU-2023-00235","fullName":"Aigerim Baimukhanova","email":"abaimukhanova235@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
-{"currentGrade":77.5,"studentNo":"STU-2023-00115","fullName":"Aigerim Baimukhanova","email":"abaimukhanova115@univ.edu.kz","program":"Data Science","year":3,"copiedNameMatches":true}
+{"currentGrade":69.4,"studentNo":"STU-2025-00227","fullName":"Aidana Iskakova","email":"aiskakova227@univ.edu.kz","group":"DS-2501","copiedNameMatches":true}
+{"currentGrade":71.7,"studentNo":"STU-2025-00307","fullName":"Aidana Kaliyeva","email":"akaliyeva307@univ.edu.kz","group":"CS-2501","copiedNameMatches":true}
+{"currentGrade":76.4,"studentNo":"STU-2025-00107","fullName":"Aidana Rakhimova","email":"arakhimova107@univ.edu.kz","group":"IS-2503","copiedNameMatches":true}
+{"currentGrade":71.5,"studentNo":"STU-2025-00192","fullName":"Aigerim Kaliyeva","email":"akaliyeva192@univ.edu.kz","group":"CS-2502","copiedNameMatches":true}
+{"currentGrade":72.6,"studentNo":"STU-2025-00312","fullName":"Aigerim Kassenova","email":"akassenova312@univ.edu.kz","group":"CS-2503","copiedNameMatches":true}
+{"currentGrade":71.2,"studentNo":"STU-2025-00299","fullName":"Ainur Iskakova","email":"aiskakova299@univ.edu.kz","group":"IS-2501","copiedNameMatches":true}
+{"currentGrade":81.2,"studentNo":"STU-2025-00219","fullName":"Ainur Zhumatova","email":"azhumatova219@univ.edu.kz","group":"SE-2501","copiedNameMatches":true}
+{"currentGrade":75.9,"studentNo":"STU-2025-00283","fullName":"Aizhan Kaliyeva","email":"akaliyeva283@univ.edu.kz","group":"CS-2501","copiedNameMatches":true}
