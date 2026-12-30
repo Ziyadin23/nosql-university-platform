@@ -14,7 +14,9 @@
   "status": "published",
   "allowLate": true,
   "stats": {
-    "submissionCount": 38
+    "submissionCount": 38,
+    "avgScore": 76.4
   },
-  "createdAt": { "$date": "2026-09-20T11:20:00Z" }
+  "createdAt": { "$date": "2026-09-20T11:20:00Z" },
+  "schemaVersion": 1
 }

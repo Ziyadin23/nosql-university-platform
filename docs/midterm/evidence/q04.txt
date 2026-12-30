@@ -1,0 +1,8 @@
+{"student":{"studentNo":"STU-2022-00236","fullName":"Bauyrzhan Beketov"},"submittedAt":{"$date":"2026-09-27T11:59:39.655Z"},"score":50}
+{"student":{"studentNo":"STU-2022-00152","fullName":"Aigerim Mukhamedov"},"submittedAt":{"$date":"2026-09-28T01:31:56.652Z"},"score":50}
+{"student":{"studentNo":"STU-2022-00280","fullName":"Madiyar Iskakova"},"submittedAt":{"$date":"2026-09-28T19:56:43.682Z"},"score":50}
+{"student":{"studentNo":"STU-2023-00307","fullName":"Aidana Baimukhanova"},"submittedAt":{"$date":"2026-09-30T05:12:42.361Z"},"score":50}
+{"student":{"studentNo":"STU-2022-00296","fullName":"Yerlan Mukhamedov"},"submittedAt":{"$date":"2026-09-30T07:55:09.974Z"},"score":50}
+{"student":{"studentNo":"STU-2024-00326","fullName":"Ruslan Omarova"},"submittedAt":{"$date":"2026-10-01T12:17:36.959Z"},"score":50}
+{"student":{"studentNo":"STU-2024-00202","fullName":"Nurbek Yermekov"},"submittedAt":{"$date":"2026-10-02T23:02:58.592Z"},"score":50}
+{"student":{"studentNo":"STU-2024-00126","fullName":"Ruslan Tolegenov"},"submittedAt":{"$date":"2026-09-28T06:49:41.667Z"},"score":49.5}

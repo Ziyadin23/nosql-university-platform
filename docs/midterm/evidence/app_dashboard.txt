@@ -1,0 +1,15 @@
+
+> university-learning-platform-app@1.0.0 dashboard
+> node --env-file=../.env dashboard.js
+
+Dashboard for Aruzhan Kassenov (STU-2025-00101, group SE-2502)
+------------------------------------------------------------------------------------------------
+MATH-111  Calculus II                         progress  56%  grade  86.3  latest: 36.8/50 Lab 6: Build and Test — MATH-111
+CS-102    Algorithms and Data Structures      progress  50%  grade  86.1  latest: 79.7/100 Course Project: Proposal — CS-102
+CS-103    Operating Systems                   progress  30%  grade  79.2  latest: 80.9/100 Course Project: Proposal — CS-103
+CS-105    Software Engineering                progress  63%  grade  79.1  latest: 92/100 Course Project: Proposal — CS-105
+MATH-112  Complex Analysis                    progress  50%  grade  77.5  latest: 83.2/100 Midterm Exam — MATH-112
+CS-106    Machine Learning                    progress  67%  grade  76.7  latest: 67.5/100 Homework 4: Applied Problems — CS-106
+HUM-102   History of Kazakhstan               progress   0%  grade     0  latest: no grades yet
+
+7 active enrollment document(s) read from MongoDB.

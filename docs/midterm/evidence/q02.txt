@@ -1,0 +1,6 @@
+{"acknowledged":true,"insertedCount":3}
+{"acknowledged":true,"insertedId":null,"matchedCount":1,"modifiedCount":1,"upsertedCount":0}
+{"student":{"studentNo":"STU-2022-00136","fullName":"Yerlan Iskakova"}}
+{"student":{"studentNo":"STU-2022-00324","fullName":"Daniyar Kairatova"}}
+{"student":{"studentNo":"STU-2023-00103","fullName":"Tomiris Amangeldi"}}
+{"student":{"studentNo":"STU-2023-00247","fullName":"Saule Amangeldi"}}

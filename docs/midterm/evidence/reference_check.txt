@@ -1,0 +1,21 @@
+Reference check (orphans = documents whose $lookup found nothing):
+      0  courses.instructor._id -> instructors
+      0  assignments.course._id -> courses
+      0  enrollments.student._id -> students
+      0  enrollments.course._id -> courses
+      0  submissions.assignment._id -> assignments
+      0  submissions.course._id -> courses
+      0  submissions.student._id -> students
+      0  announcements.course._id -> courses
+      0  courses.announcements._id -> announcements
+      0  enrollments.recentGrades.assignmentId -> assignments
+TOTAL ORPHANS: 0
+
+Collection counts:
+  announcements: 388
+  assignments: 644
+  courses: 80
+  enrollments: 1624
+  instructors: 40
+  students: 250
+  submissions: 7844

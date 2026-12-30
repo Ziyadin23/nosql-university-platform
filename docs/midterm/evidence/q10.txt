@@ -1,0 +1,10 @@
+{"assignment":{"title":"Reflection Essay — CS-102"},"course":{"code":"CS-102"},"submittedAt":{"$date":"2026-12-10T12:00:00Z"},"status":"submitted"}
+{"assignment":{"title":"Course Project: Proposal — MATH-112"},"course":{"code":"MATH-112"},"submittedAt":{"$date":"2026-12-06T00:34:04.131Z"},"status":"submitted"}
+{"assignment":{"title":"Course Project: Proposal — CS-103"},"course":{"code":"CS-103"},"submittedAt":{"$date":"2026-12-06T00:30:33.057Z"},"status":"graded","score":80.9}
+{"assignment":{"title":"Course Project: Proposal — CS-102"},"course":{"code":"CS-102"},"submittedAt":{"$date":"2026-12-05T21:13:33.937Z"},"status":"graded","score":79.7}
+{"assignment":{"title":"Lab 6: Build and Test — MATH-111"},"course":{"code":"MATH-111"},"submittedAt":{"$date":"2026-12-04T11:00:00Z"},"status":"graded","score":36.8}
+{"assignment":{"title":"Course Project: Proposal — CS-105"},"course":{"code":"CS-105"},"submittedAt":{"$date":"2026-12-02T23:13:26.272Z"},"status":"graded","score":92}
+{"assignment":{"title":"Homework 4: Applied Problems — CS-106"},"course":{"code":"CS-106"},"submittedAt":{"$date":"2026-12-01T23:22:15.216Z"},"status":"graded","score":67.5}
+{"assignment":{"title":"Midterm Exam — MATH-112"},"course":{"code":"MATH-112"},"submittedAt":{"$date":"2026-11-24T21:43:54.179Z"},"status":"graded","score":83.2}
+{"assignment":{"title":"Midterm Exam — PHYS-109"},"course":{"code":"PHYS-109"},"submittedAt":{"$date":"2026-11-24T18:36:33.500Z"},"status":"graded","score":58.9}
+{"assignment":{"title":"Midterm Exam — CS-105"},"course":{"code":"CS-105"},"submittedAt":{"$date":"2026-11-22T17:14:32.535Z"},"status":"graded","score":78.7}

@@ -29,5 +29,6 @@
   "enrolledCount": 42,
   "ratingAvg": 4.6,
   "ratingCount": 18,
-  "updatedAt": { "$date": "2026-11-18T09:30:00Z" }
+  "updatedAt": { "$date": "2026-11-18T09:30:00Z" },
+  "schemaVersion": 1
 }

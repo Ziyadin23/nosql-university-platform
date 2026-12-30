@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Midterm Project — From Data Model to Working Database — University Learning Platform</title>
+<style>
+  @page { size: A4 portrait; margin: 9mm 10mm 8mm 10mm; }
+  @page land { size: A4 landscape; margin: 8mm 10mm 7mm 10mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { font-size: 8.4pt; }
+  body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 8.4pt; line-height: 1.27; color: #0f172a; margin: 0; }
+  h1, h2, h3 { margin: 0; color: #0f2a5c; }
+  h2 { font-size: 11.4pt; margin: 6px 0 2px; padding-bottom: 2px; border-bottom: 1.6px solid #1d4ed8; }
+  h3 { font-size: 9.3pt; margin: 5px 0 1px; color: #1e3a8a; }
+  p { margin: 2px 0 4px; text-align: justify; }
+  ul, ol { margin: 2px 0 4px 15px; padding: 0; }
+  li { margin: 1px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 7.2pt; line-height: 1.21; margin: 2px 0 4px; }
+  th, td { border: 0.5px solid #94a3b8; padding: 1.8px 3px; vertical-align: top; text-align: left; }
+  th { background: #e8eefc; font-weight: bold; }
+  tr { break-inside: avoid; }
+  pre { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 6.3pt; line-height: 1.2;
+        background: #f8fafc; border-left: 3px solid #1d4ed8; padding: 3px 6px; margin: 2px 0 4px;
+        white-space: pre-wrap; word-break: break-word; break-inside: avoid; }
+  code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 7.6pt; background: #f1f5f9; padding: 0 2px; }
+  .cover { height: 270mm; display: flex; flex-direction: column; justify-content: flex-start; padding-top: 18mm; break-after: page; }
+  .cover .uni { font-size: 11pt; letter-spacing: 0.06em; color: #1e3a8a; font-weight: bold; }
+  .cover .course { font-size: 10pt; color: #475569; margin-top: 4px; }
+  .cover .rule { height: 3px; background: #1d4ed8; width: 70mm; margin: 14mm 0 10mm; }
+  .cover .title { font-size: 27pt; font-weight: bold; line-height: 1.15; color: #0f2a5c; }
+  .cover .subtitle { font-size: 14pt; color: #1d4ed8; margin-top: 6mm; }
+  .cover .meta { margin-top: 30mm; font-size: 11pt; line-height: 1.9; }
+  .cover .meta b { display: inline-block; min-width: 36mm; color: #475569; font-weight: normal; }
+  .cover .foot { margin-top: auto; padding-bottom: 4mm; font-size: 9pt; color: #64748b; }
+  .landscape { page: land; break-before: page; break-after: page; height: 190mm; display: flex; flex-direction: column; justify-content: center; }
+  .landscape figure { margin: 0; }
+  .landscape figure img { width: 100%; max-height: 174mm; object-fit: contain; }
+  figure { margin: 3px 0 5px; break-inside: avoid; }
+  figcaption { font-size: 7.6pt; color: #475569; margin-top: 2px; }
+  .shot { width: 100%; margin: 1px 0 3px; border: 0.5px solid #334155; break-inside: avoid; }
+  .qblock { margin: 0 0 3px; }
+  .qblock h3, .qblock .qtext { break-after: avoid; }
+  .qblock h3 { color: #0f2a5c; }
+  .qtext { font-size: 8.3pt; margin: 1px 0 2px; }
+  .qblock pre { margin-bottom: 2px; }
+  .ai-empty { border: 1px dashed #94a3b8; min-height: 9mm; margin-top: 3px; }
+  .small { font-size: 7.6pt; color: #475569; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="uni">ASTANA IT UNIVERSITY</div>
+  <div class="course">Advanced Databases (NoSQL) — RBDNoSQL 2217</div>
+  <div class="rule"></div>
+  <div class="title">Midterm Project<br>From Data Model to Working Database</div>
+  <div class="subtitle">Topic #3 — University Learning Platform</div>
+  <div class="meta">
+    <div><b>Team members:</b> Ziyadinkhan Kudaibergenuly, Ramazan Utegen</div>
+    <div><b>Group:</b> SE-2501</div>
+    <div><b>Topic:</b> #3 — University Learning Platform</div>
+    <div><b>Date:</b> December 2026</div>
+    <div><b>Repository:</b> github.com/Ziyadin23/nosql-university-platform</div>
+  </div>
+  <div class="foot">Database: local MongoDB Community Server 9.0.9, database <code>university_platform</code>.<br>
+  Everything is reproducible from an empty MongoDB instance by following <code>README.md</code>.</div>
+</section>
+
+<!-- ============================ 1. FRAMING ============================ -->
+<h2>1. Project framing</h2>
+<p><b>Goal.</b> The University Learning Platform is the database behind a learning management system for one faculty pilot (8,000 students, 600 instructors): it stores courses, assignments, enrollments, every submission and the grades, and must serve the student dashboard (150 reads/s at peak), a durable submission write (80 writes/s before deadlines) and the instructor grading queue (30 reads/s) from a small, reproducible MongoDB deployment. <b>Users and relevance:</b> students open the dashboard and submit work, instructors publish assignments and grade, and administrators maintain courses and instructor records. Deadlines concentrate traffic in short peaks, and a submission or a grade must never be lost or attributed to the wrong student, which is why the data model, not only the application, has to make the hot operations single-document operations.</p>
+
+<p><b>Why MongoDB for this workload (arguments from our own numbers).</b></p>
+<ul>
+  <li><b>The hottest reads need one document, not four joins.</b> A dashboard row shows the course code and title, progress, current grade and the latest grades; a grading-queue row shows the student number and name, the assignment title, the score and attachments. In a normalized relational schema these are 3–4 table joins per row at 150 reads/s (dashboard) and 30 reads/s (grading). Our <code>enrollments</code> and <code>submissions</code> documents embed small Extended References and computed fields, so commands <code>q03</code>, <code>q04</code> and <code>q10</code> are one indexed <code>find</code>.</li>
+  <li><b>Two relationships are unbounded.</b> Submissions grow by roughly 360,000 documents a year and announcements by 15,000; they are separate collections, never embedded. Only bounded fragments are embedded — <code>courses.announcements</code> ≤ 5, <code>enrollments.recentGrades</code> ≤ 5, <code>submissions.attachments</code> ≤ 5 — and the validator enforces <code>maxItems: 5</code>, so every document stays around 1–2 KB against the 16 MB limit.</li>
+  <li><b>Writes are naturally single-document.</b> A submission is one self-contained <code>insertOne</code> of about 1.2 KB (<code>q01</code>), a grade is one <code>updateOne</code> with <code>$set</code> (<code>q07</code>), and the counters that the dashboard and analytics read (<code>stats.submissionCount</code>, <code>stats.avgScore</code>, <code>enrolledCount</code>) are maintained by <code>$inc</code> (Computed pattern). A relational design would need triggers or materialized views for the same counters.</li>
+  <li><b>A schema is still enforced.</b> MongoDB's flexible documents are not an argument here: every collection has a strict <code>$jsonSchema</code> validator (<code>required</code>, BSON types, enums, patterns, <code>maxItems</code>), which rejects a bad insert instead of storing it (Section 3). We gain the document shape where reads need it and keep validation at the database boundary.</li>
+</ul>
+
+<p><b>Existing systems: what their screens reveal about the data they read together.</b></p>
+<ul>
+  <li><b>Canvas LMS.</b> The student dashboard shows course cards with the course code and name, the current score, recent grade changes and to-dos; a course home page shows the latest announcements and the instructor's contact block next to the course header. From these main screens we infer that Canvas returns a per-enrollment course summary (title, computed current score, recent grades) together with the dashboard request instead of joining every course and every grade while the page renders, and that the instructor block and the newest announcements are stored or cached with the course. Our model does the same: <code>enrollments</code> embeds <code>course {_id, code, title}</code>, <code>currentGrade</code>, <code>progressPct</code> and <code>recentGrades[≤5]</code>; <code>courses</code> embeds <code>instructor {_id, fullName, title}</code> and the latest five announcements. The grading list in Canvas shows the student's name and ID on every row without opening a profile, just as our <code>submissions</code> embeds <code>student {_id, studentNo, fullName}</code> (verified in <code>q06</code>: <code>copiedNameMatches: true</code>).</li>
+  <li><b>Coursera.</b> The "My learning" cards show the course title, the partner university, a progress percentage and the next deadline; catalogue cards show the partner, the rating and the number of learners. That implies a per-enrollment progress copy, a partner/instructor descriptor with the course, and precomputed rating and enrollment counters on the course. Our model mirrors these decisions: <code>courses.ratingAvg / ratingCount / enrolledCount</code> and <code>enrollments.progressPct / currentGrade</code> are Computed fields updated on writes; <code>assignments.stats</code> stores count and average so the analytics page (<code>q12</code>) reads one document.</li>
+  <li><b>What our system does differently or better.</b> (1) The model is validated at the database boundary: every limit promised in Assignment 3 is a validator rule, so the copies and bounded arrays cannot silently grow. (2) Each submission carries an immutable snapshot of the assignment's title, maximum points and deadline, which is what the grade refers to; course and student titles are kept consistent by one documented rename script (<code>q08</code>, 805 submissions updated), and a repair check finds copies that lag after a failed step. (3) The whole dataset is generated deterministically and rebuilt from an empty MongoDB by one README sequence, so the performance claims can be re-measured, not only read.</li>
+</ul>
+<p>The next two pages show the use-case diagram (every use case is one operation of the Assignment 3 workload) and the sequence diagram of the most important operation, the student dashboard.</p>
+
+<section class="landscape">
+<figure>
+  <img src="usecase.png" alt="Use case diagram">
+  <figcaption><b>Figure 1.</b> Use-case diagram: actors Student, Instructor, Administrator; use cases 1–12 map 1:1 to the workload operations of Assignment 3, Step 1 (source: <code>docs/midterm/usecase.drawio</code>).</figcaption>
+</figure>
+</section>
+
+<section class="landscape">
+<figure>
+  <img src="sequence.png" alt="Sequence diagram of operation 1">
+  <figcaption><b>Figure 2.</b> Sequence diagram of operation 1, student dashboard: from the click to the rendered cards, the application makes exactly one call to MongoDB — <code>find</code> on <code>enrollments</code> using the index {student._id: 1, status: 1}; no <code>$lookup</code> is needed (source: <code>docs/midterm/sequence.drawio</code>).</figcaption>
+</figure>
+</section>
+
+<!-- ============================ 2. FINAL CRD ============================ -->
+<section class="landscape">
+<figure>
+  <img src="final_crd.png" alt="Final CRD">
+  <figcaption><b>Figure 3.</b> Final Collection Relationship Diagram (CRD) with the changes since Assignment 3 marked in red (source: <code>docs/midterm/final_crd.drawio</code>).</figcaption>
+</figure>
+</section>
+
+<h2>2. Final CRD and changes since Assignment 3</h2>
+<p>Figure 3 on the previous page is the final CRD as built in <code>schema/create_collections.js</code>. The conceptual ERD was not redrawn: the domain entities did not change, and the <code>_id</code> references, Extended Reference copies and Subset arrays keep the Assignment 3 decisions. Compared with the Assignment 3 CRD, the team added a small number of fields, one computed field and two enforcement rules; every change is listed below with its reason and the workload operation it serves. No written instructor comments on Assignment 3 were returned before the Midterm deadline, so the changes are the result of our implementation review of the Assignment 3 model against the workload and the validator requirements.</p>
+
+<table>
+  <thead><tr><th style="width:4%">#</th><th style="width:27%">Change since Assignment 3</th><th>Reason from the workload / review</th><th style="width:23%">Where it is enforced</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>schemaVersion: 1</code> added to <code>courses</code>, <code>assignments</code>, <code>submissions</code></td><td>Lets a future shape change (e.g. a new field inside the embedded <code>stats</code> object) be migrated per document version without stopping writes; no read or write operation is slowed.</td><td>Required, <code>bsonType: "number"</code>, 1–1 in three validators; written by the generator.</td></tr>
+    <tr><td>2</td><td><code>students.group</code> added</td><td>Cohort filtering and group rosters (ops 1 and 7); the group is shown on the dashboard next to the student number. Without it the group had to be derived from <code>studentNo</code> in the application.</td><td>Required string, pattern <code>^[A-Z]{2}-[0-9]{4}$</code>; <code>data/samples/students.json</code> updated.</td></tr>
+    <tr><td>3</td><td><code>assignments.stats.avgScore</code> added (optional)</td><td>Computed average for course analytics (op 12) and for the assignment header; absent until the first submission is graded, which is why it is optional.</td><td>Optional number 0–200 inside the required <code>stats</code> object; generator fills it.</td></tr>
+    <tr><td>4</td><td><code>announcements.pinned</code> added</td><td>The course page highlights one important announcement (ops 6 and 9); the full history stays in <code>announcements</code> and only five copies live in the course.</td><td>Required boolean in the <code>announcements</code> validator.</td></tr>
+    <tr><td>5</td><td>Bounded arrays enforced as <code>maxItems: 5</code>: <code>courses.announcements</code>, <code>enrollments.recentGrades</code>, <code>submissions.attachments</code></td><td>Assignment 3 promised ≤ 5; the Midterm review moved the promise into the database so no writer (not only our generator) can grow the arrays. The rejected insert in Section 3 proves the rule.</td><td><code>$jsonSchema</code> on <code>courses</code>, <code>enrollments</code>, <code>submissions</code>.</td></tr>
+    <tr><td>6</td><td>Unique indexes added: <code>enrollments {student._id, course._id}</code>, <code>courses.code</code>, <code>students.studentNo</code> / <code>email</code>, <code>instructors.employeeId</code> / <code>email</code></td><td>Prevents a double enrollment when a student clicks twice (op 8) and duplicate accounts/course codes; the unique pair also gives the dashboard a covering index prefix.</td><td><code>createIndex(..., {unique: true})</code> in <code>schema/create_collections.js</code>.</td></tr>
+    <tr><td>7</td><td>Validator-only tightening: enums for <code>status</code>/<code>type</code>/<code>department</code>/<code>title</code>, URL pattern <code>^https://</code> for attachments, length limits, <code>score</code> 0–200, <code>attempt</code> 1–3, <code>credits</code> 2–8</td><td>Turns the "allowed values or ranges" column of the Assignment 3 tables into executable rules and rejects bad data at the boundary instead of trusting the application.</td><td>All seven <code>$jsonSchema</code> validators, <code>validationLevel: "strict"</code>, <code>validationAction: "error"</code>.</td></tr>
+  </tbody>
+</table>
+<p class="small">Not changed: all <code>_id</code>-based reference edges, the Extended Reference copies, the Subset arrays, and the choice of a separate <code>enrollments</code>, <code>assignments</code>, <code>submissions</code> and <code>announcements</code> collection. <code>data/samples/*.json</code> were updated to the final schema and pass the validators (7 of 7).</p>
+
+<!-- ============================ 3. VALIDATORS ============================ -->
+<h2>3. Collections and schema validation</h2>
+<p>All seven collections are created in <code>schema/create_collections.js</code>. Each has a <code>$jsonSchema</code> validator with <code>validationLevel: "strict"</code> and <code>validationAction: "error"</code>. Validators cover required fields, BSON types (numeric fields use <code>bsonType: "number"</code> so a plain <code>120</code> is accepted), allowed values and ranges, embedded documents and arrays (their items have their own required fields and <code>additionalProperties: false</code>), and every array limit promised in Assignment 3. The script drops and recreates the collections, so it can be re-run on any database state.</p>
+<table>
+  <thead><tr><th style="width:15%">Collection</th><th>Key validator rules (all also require their embedded fields)</th><th style="width:28%">Indexes created</th></tr></thead>
+  <tbody>
+    <tr><td>instructors</td><td>employeeId <code>^EMP-\d{4}$</code>, e-mail pattern, department/title enums; officeHours ≤ 120</td><td>unique employeeId, unique email, department</td></tr>
+    <tr><td>students</td><td>studentNo <code>^STU-\d{4}-\d{5}$</code>, group <code>^[A-Z]{2}-\d{4}$</code>, program enum, year 1–5, e-mail pattern</td><td>unique studentNo, unique email, {program, year}</td></tr>
+    <tr><td>courses</td><td>code <code>^[A-Z]{2,4}-\d{3}$</code>, semester pattern, credits 2–8, status enum, embedded instructor {_id, fullName, title}, <b>announcements maxItems 5</b>, ratingAvg 0–5, schemaVersion 1</td><td>unique code, {department, semester, status}, {"instructor._id"}</td></tr>
+    <tr><td>assignments</td><td>course {_id, code, title}, type enum, maxPoints 1–200, status enum, allowLate bool, stats {submissionCount ≥ 0, avgScore 0–200}, schemaVersion 1</td><td>{"course._id", dueAt}, {status, dueAt}, {"course._id", status}</td></tr>
+    <tr><td>announcements</td><td>course {_id, code}, title 3–120, body 1–2000, author {_id, fullName}, publishedAt date, pinned bool</td><td>{"course._id", publishedAt:-1}, {publishedAt:-1}</td></tr>
+    <tr><td>enrollments</td><td>student/course embedded copies, status enum, currentGrade &amp; progressPct 0–100, completedAssignments ≥ 0, <b>recentGrades maxItems 5</b> with item fields typed</td><td>unique {"student._id","course._id"}, {"student._id", status}, {"course._id", status}</td></tr>
+    <tr><td>submissions</td><td>assignment/course/student embedded snapshots, status enum, content 1–5000, <b>attachments maxItems 5</b> and <code>^https://</code> URLs, score 0–200, feedback ≤ 1000, gradedBy {_id, fullName}, attempt 1–3, schemaVersion 1</td><td>{"assignment._id", status, score:-1}, {"student._id", submittedAt:-1}, {"course._id", submittedAt:-1}, {submittedAt:-1}</td></tr>
+  </tbody>
+</table>
+
+<h3>Validator excerpt (courses: the bounded announcements array)</h3>
+<pre>announcements: {
+  bsonType: "array",
+  maxItems: 5,                       // Subset: last 5 only
+  items: {
+    bsonType: "object",
+    required: ["_id", "title", "body", "publishedAt"],
+    additionalProperties: false,
+    properties: {
+      _id: { bsonType: "objectId" },
+      title: { bsonType: "string", minLength: 3, maxLength: 120 },
+      body: { bsonType: "string", minLength: 1, maxLength: 2000 },
+      publishedAt: { bsonType: "date" }
+    }
+  }
+}
+// collection options: validationLevel: "strict", validationAction: "error"</pre>
+
+<h3>Rejected insert</h3>
+<p class="small">The first rejected insert tries to create a course with <b>six</b> embedded announcements (the script is <code>docs/midterm/evidence/rejected_insert.js</code>; full recorded output in <code>docs/midterm/evidence/rejected_insert.txt</code>). Code, shortened:</p>
+<pre>db.courses.insertOne({
+  code: "CS-999", title: "Distributed Systems Seminar", department: "Computer Science",
+  semester: "2026-Fall", credits: 4, status: "published",
+  instructor: { _id: ObjectId("…"), fullName: "Dr. Dias Beketov", title: "Professor" },
+  announcements: [1,2,3,4,5,6].map(i => ({ _id: new ObjectId(), title: "Announcement " + i,
+    body: "Body of announcement " + i, publishedAt: new Date("2026-11-0" + i + "T09:00:00Z") })),
+  enrolledCount: 0, ratingAvg: 0, ratingCount: 0, updatedAt: new Date(), schemaVersion: 1
+});</pre>
+<p class="small">Actual result (the error message and the essential part of <code>errInfo</code>; the full document of every failing rule is in the evidence file):</p>
+<pre>REJECTED INSERT 1: Document failed validation
+{ "details": { "operatorName": "$jsonSchema", "schemaRulesNotSatisfied": [ {
+  "operatorName": "properties", "propertiesNotSatisfied": [ {
+    "propertyName": "announcements", "details": [ {
+      "operatorName": "maxItems", "specifiedAs": { "maxItems": 5 },
+      "reason": "array did not match specified length",
+      "consideredValue": [ … six announcement objects … ] } ] } ] } ] } }</pre>
+<p class="small">The insert broke the rule <code>courses.announcements</code>: <code>maxItems: 5</code> — the array held six elements. The validator rejected the whole document, so a course can never hold more than the five announcements promised by the Subset pattern. A second rejected insert (an enrollment with <code>currentGrade: 120</code> and <code>status: "enrolled"</code>) failed the <code>maximum: 100</code> rule and the <code>status</code> enum in the <code>enrollments</code> validator (recorded as REJECTED INSERT 2 in the same evidence file). Both inserts are real runs on the loaded <code>university_platform</code> database.</p>
+
+<!-- ============================ 4. DATA ============================ -->
+<h2>4. Data population and import</h2>
+<p>The dataset is synthetic and is produced by <code>data/generate_data.js</code>, written by the team with plain Node.js (no Faker, Mockaroo or other dependency). It uses a seeded PRNG (mulberry32, seed <code>20261210</code>) so every rebuild produces byte-identical files. Every student, instructor, course, assignment, announcement, enrollment and submission document is created by the script with deterministic 24-hex ObjectIds; the generator resolves the relations while building the data, so references are valid by construction. No real personal data is used.</p>
+<table>
+  <thead><tr><th style="width:15%">Collection</th><th style="width:9%">Documents</th><th style="width:18%">Loaded with</th><th>Distribution highlights</th></tr></thead>
+  <tbody>
+    <tr><td>instructors</td><td>40</td><td><code>mongoimport</code></td><td>6 departments; titles Professor → Assistant (8/12/8/8/4)</td></tr>
+    <tr><td>students</td><td>250</td><td><code>mongoimport</code></td><td>4 programs, groups SE/CS/DS/IS-25xx, years 1–4</td></tr>
+    <tr><td>courses</td><td>80</td><td><code>mongoimport</code></td><td>72 published, 5 draft, 3 archived; 4 announcements on average (max 5 embedded); ratings 3.2–5.0</td></tr>
+    <tr><td>assignments</td><td>644</td><td><code>mongoimport</code></td><td>6–10 per course; types homework 185, lab 160, quiz 109, exam 80, project 76, essay 34; due dates Sep 2026 – Jan 2027</td></tr>
+    <tr><td>announcements</td><td>388</td><td><code>mongoimport</code></td><td>2–8 per course, Sep–Dec 2026; some pinned</td></tr>
+    <tr><td>enrollments</td><td>1,624</td><td><code>mongoimport</code></td><td>5–8 courses per student, Zipf-weighted popularity; active 1,572, dropped 52; recentGrades 0–5 entries</td></tr>
+    <tr><td>submissions</td><td>7,844</td><td><code>insertMany</code></td><td>graded 6,659, submitted 1,102, late 83; graded scores mean 78 %, sd 12 %, range 35–100 %; 5,137 with an attachment; months Sep 629 / Oct 3,328 / Nov 3,069 / Dec 818</td></tr>
+  </tbody>
+</table>
+<p>The two largest collections are <code>submissions</code> (7,844 documents) and <code>enrollments</code> (1,624), both far above the required 100. Values are not spread evenly: course popularity follows a Zipf-like weight 1/rank<sup>0.8</sup>, so CS-101 has 805 submissions while the rarest published courses have 20; grades follow a normal distribution clipped to 35–100 %; the number of submissions per student varies with the 5–8 enrollments and with dropped courses. Dates cover September–December 2026 (the 2026-Fall semester). The six smaller collections are loaded with <code>mongoimport</code> from Extended JSON files (<code>$oid</code> and <code>$date</code>), which arrive as real ObjectId and Date values and pass the validators; submissions are loaded by <code>data/load_submissions_insert_many.js</code>, which parses the same Extended JSON and calls <code>insertMany</code>:</p>
+<pre># mongoimport (one collection shown; the README loops over the other five)
+mongoimport --uri "$MONGODB_URI" --collection courses --file data/import/courses.json --jsonArray
+# insertMany
+mongosh "$MONGODB_URI" --quiet --file data/load_submissions_insert_many.js
+  insertMany (submissions): 7844 documents inserted</pre>
+<p><b>Reference validity.</b> <code>data/check_references.js</code> checks ten reference paths with <code>$lookup</code> and counts documents whose lookup returns nothing (the query is in the repository). The recorded output (<code>docs/midterm/evidence/reference_check.txt</code>) is: every check 0 and <code>TOTAL ORPHANS: 0</code> — for example <code>submissions.assignment._id → assignments</code>, <code>submissions.student._id → students</code>, <code>enrollments.student._id → students</code>, <code>courses.instructor._id → instructors</code>, <code>courses.announcements._id → announcements</code> and <code>enrollments.recentGrades.assignmentId → assignments</code>. The roster query <code>q06</code> additionally compares the copied student name with the <code>students</code> source for every row and returns <code>copiedNameMatches: true</code>; the rename query <code>q08</code> shows the cost of copies: 8 assignments, 163 enrollments and 805 submissions were updated together with the course document.</p>
+
+<!-- ============================ 5. QUERIES ============================ -->
+<h2>5. The ten queries</h2>
+<p>Every file in <code>queries/midterm/</code> starts with the business question it answers and the Assignment 3 workload operation it implements. All ten were run in numeric order on the freshly rebuilt database; the outputs below are the real <code>mongosh</code> results (raw text in <code>docs/midterm/evidence/q01.txt … q10.txt</code>, rendered captures in <code>docs/midterm/screenshots/</code>). <code>q01</code>, <code>q02</code>, <code>q07</code>, <code>q08</code> and <code>q09</code> write data, the rest read it; the fixed <code>_id</code>s and counts refer to the deterministic dataset. The required operator coverage is:</p>
+<table>
+  <thead><tr><th style="width:30%">Required feature</th><th>Where it is used</th></tr></thead>
+  <tbody>
+    <tr><td>insertOne; insertMany</td><td>q01 inserts a submission and increments the counter; q02 bulk-inserts three enrollments and increments enrolledCount</td></tr>
+    <tr><td>$gt, $lte</td><td>q04 (<code>score: {$gt: 35, $lte: 50}</code>); q05 also uses <code>$gt</code> on credits</td></tr>
+    <tr><td>$in, $ne</td><td>q05 (<code>department: {$in: [...]}</code>, <code>status: {$ne: "draft"}</code>); q07 also uses <code>$in</code> for <code>status: {$in: ["submitted", "late"]}</code></td></tr>
+    <tr><td>$and, $or, $not, $nor</td><td>q05 combines all four in one catalogue filter</td></tr>
+    <tr><td>projection; sort + limit</td><td>q03, q04, q05, q06, q10 (projection in all; sort + limit in q04, q05, q06, q10)</td></tr>
+    <tr><td>$set; $inc</td><td>q07 (<code>$set</code> grade + <code>$inc</code> completedAssignments); q01/q02/q09 also use <code>$inc</code></td></tr>
+    <tr><td>delete</td><td>q09 (<code>findOneAndDelete</code> + counter decrement)</td></tr>
+    <tr><td>filter on embedded document field</td><td>q04 (<code>"assignment._id"</code>), q06 (<code>course._id</code>), q10 (<code>"student._id"</code>), q07, q08, q09</td></tr>
+    <tr><td>follow a reference / $lookup</td><td>q06 joins <code>enrollments.student._id → students._id</code> with <code>$lookup</code>; q10 reads by the referenced <code>student._id</code></td></tr>
+    <tr><td>consistent update of copied data</td><td>q08 renames CS-101 and updates every copy (course, 8 assignments, 163 enrollments, 805 submissions)</td></tr>
+  </tbody>
+</table>
+
+<div class="qblock">
+<h3>Q01 — Operation 2: Submit an assignment (<code>insertOne</code>)</h3>
+<p class="qtext"><b>Business question.</b> Student STU-2025-00101 submits the published essay of CS-102. The submission is stored as one self-contained document (durable, never lost) and the assignment's submission counter grows by one.</p>
+<pre>const now = new Date(&quot;2026-12-10T12:00:00Z&quot;);
+const studentId = ObjectId(&quot;6718a1c2d4e5f60102000000&quot;);
+const assignmentId = ObjectId(&quot;6718a1c2d4e5f60104000010&quot;);
+const submissionId = ObjectId(&quot;6718a1c2d4e5f60106ff0001&quot;);
+
+const result = db.submissions.insertOne({
+  _id: submissionId,
+  assignment: {
+    _id: assignmentId, title: &quot;Reflection Essay — CS-102&quot;, maxPoints: 50,
+    dueAt: new Date(&quot;2026-12-23T20:00:00Z&quot;)
+  },
+  course: {
+    _id: ObjectId(&quot;6718a1c2d4e5f60103000001&quot;), code: &quot;CS-102&quot;,
+    title: &quot;Algorithms and Data Structures&quot;
+  },
+  student: {
+    _id: studentId, studentNo: &quot;STU-2025-00101&quot;, fullName: &quot;Aruzhan Kassenov&quot;
+  },
+  submittedAt: now,
+  status: &quot;submitted&quot;,
+  content: &quot;I compare how document and relational models shape a learning platform and what I would change next time.&quot;,
+  attachments: [&quot;https://lms.univ.edu.kz/files/cs102/reflection/aruzhan_kassenov.pdf&quot;],
+  attempt: 1,
+  schemaVersion: 1
+});
+print(EJSON.stringify(result, { relaxed: true }));
+print(EJSON.stringify(db.assignments.updateOne(
+  { _id: assignmentId },
+  { $inc: { &quot;stats.submissionCount&quot;: 1 } }
+), { relaxed: true }));
+print(EJSON.stringify(db.submissions.findOne(
+  { _id: submissionId },
+  { _id: 1, status: 1, &quot;student.fullName&quot;: 1, submittedAt: 1 }
+), { relaxed: true }));</pre>
+<img class="shot" src="screenshots/q01.png" alt="Result of q01">
+</div>
+<div class="qblock">
+<h3>Q02 — Operation 8: Three students enrol in HUM-102 (<code>insertMany</code> + <code>$inc</code>)</h3>
+<p class="qtext"><b>Business question.</b> Three students enrol in HUM-102 (History of Kazakhstan): all three enrollments are inserted in one bulk write and the course's active-student counter grows by three.</p>
+<pre>const enrolledAt = new Date(&quot;2026-12-10T12:00:00Z&quot;);
+const course = { _id: ObjectId(&quot;6718a1c2d4e5f60103000039&quot;), code: &quot;HUM-102&quot;, title: &quot;History of Kazakhstan&quot; };
+const students = [
+  { _id: ObjectId(&quot;6718a1c2d4e5f60102000000&quot;), studentNo: &quot;STU-2025-00101&quot;, fullName: &quot;Aruzhan Kassenov&quot; },
+  { _id: ObjectId(&quot;6718a1c2d4e5f60102000001&quot;), studentNo: &quot;STU-2024-00102&quot;, fullName: &quot;Temirlan Tolegenov&quot; },
+  { _id: ObjectId(&quot;6718a1c2d4e5f60102000002&quot;), studentNo: &quot;STU-2023-00103&quot;, fullName: &quot;Tomiris Amangeldi&quot; }
+];
+
+const result = db.enrollments.insertMany(students.map((student, i) =&gt; ({
+  _id: ObjectId(&quot;6718a1c2d4e5f60105ff000&quot; + (i + 1)),
+  student,
+  course,
+  semester: &quot;2026-Fall&quot;,
+  status: &quot;active&quot;,
+  currentGrade: 0,
+  progressPct: 0,
+  completedAssignments: 0,
+  recentGrades: [],
+  enrolledAt
+})));
+print(EJSON.stringify({ acknowledged: result.acknowledged, insertedCount: Object.keys(result.insertedIds).length }, { relaxed: true }));
+print(EJSON.stringify(db.courses.updateOne({ _id: course._id }, { $inc: { enrolledCount: 3 } }), { relaxed: true }));
+db.enrollments.find({ &quot;course._id&quot;: course._id }, { _id: 0, &quot;student.studentNo&quot;: 1, &quot;student.fullName&quot;: 1 })
+  .sort({ &quot;student.studentNo&quot;: 1 }).limit(4)
+  .forEach(d =&gt; print(EJSON.stringify(d, { relaxed: true })));</pre>
+<img class="shot" src="screenshots/q02.png" alt="Result of q02">
+</div>
+<div class="qblock">
+<h3>Q03 — Operation 1: Student dashboard (one read on <code>enrollments</code>)</h3>
+<p class="qtext"><b>Business question.</b> What are the active courses of student STU-2025-00101 with their progress, current grade and two latest grades? One read on <code>enrollments</code>; the course title and grades are already in the row.</p>
+<pre>db.enrollments.aggregate([
+  { $match: { &quot;student._id&quot;: ObjectId(&quot;6718a1c2d4e5f60102000000&quot;), status: &quot;active&quot; } },
+  { $project: {
+      _id: 0, course: 1, progressPct: 1, currentGrade: 1,
+      recentGrades: { $slice: [ { $map: {
+        input: &quot;$recentGrades&quot;, as: &quot;g&quot;,
+        in: { title: &quot;$$g.title&quot;, score: &quot;$$g.score&quot;, maxPoints: &quot;$$g.maxPoints&quot; } } }, 2 ] }
+  } },
+  { $sort: { currentGrade: -1 } }
+]).forEach(d =&gt; print(EJSON.stringify(d, { relaxed: true })));</pre>
+<img class="shot" src="screenshots/q03.png" alt="Result of q03">
+</div>
+<div class="qblock">
+<h3>Q04 — Operation 3: Grading queue, high-scoring graded labs (embedded filter)</h3>
+<p class="qtext"><b>Business question.</b> Which graded submissions of "Lab 1: Guided Practice — CS-101" scored above 35 and at most 50 out of 50 (best first, top 8)? The filter uses the embedded field <code>assignment._id</code> and the compound index.</p>
+<pre>db.submissions.find(
+  { &quot;assignment._id&quot;: ObjectId(&quot;6718a1c2d4e5f60104000000&quot;),
+    status: &quot;graded&quot;,
+    score: { $gt: 35, $lte: 50 } },
+  { _id: 0, &quot;student.studentNo&quot;: 1, &quot;student.fullName&quot;: 1, score: 1, submittedAt: 1 }
+).sort({ score: -1, submittedAt: 1 }).limit(8)
+ .forEach(d =&gt; print(EJSON.stringify(d, { relaxed: true })));</pre>
+<img class="shot" src="screenshots/q04.png" alt="Result of q04">
+</div>
+<div class="qblock">
+<h3>Q05 — Operation 6: Course catalogue with logical operators</h3>
+<p class="qtext"><b>Business question.</b> Which published, rated courses of Computer Science or Mathematics (or any course worth more than 5 credits) carry at least 4 credits? Uses <code>$and, $or, $in, $ne, $nor, $not</code> together, sorted by rating, top 8.</p>
+<pre>db.courses.find({
+  $and: [
+    { $or: [ { department: { $in: [&quot;Computer Science&quot;, &quot;Mathematics&quot;] } }, { credits: { $gt: 5 } } ] },
+    { status: { $ne: &quot;draft&quot; } },
+    { $nor: [ { status: &quot;archived&quot; }, { ratingCount: 0 } ] },
+    { credits: { $not: { $lt: 4 } } }
+  ]
+}, { _id: 0, code: 1, title: 1, department: 1, credits: 1, ratingAvg: 1 })
+  .sort({ ratingAvg: -1, code: 1 }).limit(8)
+  .forEach(d =&gt; print(EJSON.stringify(d, { relaxed: true })));</pre>
+<img class="shot" src="screenshots/q05.png" alt="Result of q05">
+</div>
+<div class="qblock">
+<h3>Q06 — Operation 7: Course roster with <code>$lookup</code> on the student reference</h3>
+<p class="qtext"><b>Business question.</b> Who is actively enrolled in CS-101, and what are the e-mail and program that are not copied into the enrollment? <code>$lookup</code> follows <code>enrollments.student._id → students._id</code> and checks that the copied name matches the source of truth.</p>
+<pre>db.enrollments.aggregate([
+  { $match: { &quot;course._id&quot;: ObjectId(&quot;6718a1c2d4e5f60103000000&quot;), status: &quot;active&quot; } },
+  { $lookup: { from: &quot;students&quot;, localField: &quot;student._id&quot;, foreignField: &quot;_id&quot;, as: &quot;profile&quot; } },
+  { $unwind: &quot;$profile&quot; },
+  { $project: { _id: 0, studentNo: &quot;$profile.studentNo&quot;, fullName: &quot;$profile.fullName&quot;,
+      email: &quot;$profile.email&quot;, program: &quot;$profile.program&quot;, year: &quot;$profile.year&quot;,
+      copiedNameMatches: { $eq: [&quot;$student.fullName&quot;, &quot;$profile.fullName&quot;] }, currentGrade: 1 } },
+  { $sort: { fullName: 1 } },
+  { $limit: 8 }
+]).forEach(d =&gt; print(EJSON.stringify(d, { relaxed: true })));</pre>
+<img class="shot" src="screenshots/q06.png" alt="Result of q06">
+</div>
+<div class="qblock">
+<h3>Q07 — Operation 5: Grade a submission (<code>$set</code> + <code>$inc</code>)</h3>
+<p class="qtext"><b>Business question.</b> An instructor grades the late CS-101 lab of Gulnara Zhaksylykova with 47/50. <code>$set</code> updates the submission (status, score, feedback, grader, date) and <code>$inc</code> advances the enrollment by one graded assignment.</p>
+<pre>const now = new Date(&quot;2026-12-10T12:00:00Z&quot;);
+const submissionId = ObjectId(&quot;6718a1c2d4e5f6010600014d&quot;);
+print(EJSON.stringify(db.submissions.updateOne(
+  { _id: submissionId, status: { $in: [&quot;submitted&quot;, &quot;late&quot;] } },
+  { $set: {
+      status: &quot;graded&quot;, score: 47,
+      feedback: &quot;Late but correct solution; mind the deadline next time.&quot;,
+      gradedBy: { _id: ObjectId(&quot;6718a1c2d4e5f60101000000&quot;), fullName: &quot;Dr. Dias Beketov&quot; },
+      gradedAt: now
+  } }
+), { relaxed: true }));
+print(EJSON.stringify(db.enrollments.updateOne(
+  { &quot;student._id&quot;: ObjectId(&quot;6718a1c2d4e5f6010200000a&quot;), &quot;course._id&quot;: ObjectId(&quot;6718a1c2d4e5f60103000000&quot;) },
+  { $inc: { completedAssignments: 1 }, $set: { progressPct: 75, currentGrade: 82.3 } }
+), { relaxed: true }));
+print(EJSON.stringify(db.submissions.findOne({ _id: submissionId },
+  { _id: 1, status: 1, score: 1, &quot;gradedBy.fullName&quot;: 1, gradedAt: 1 }), { relaxed: true }));</pre>
+<img class="shot" src="screenshots/q07.png" alt="Result of q07">
+</div>
+<div class="qblock">
+<h3>Q08 — Operation 11: Rename CS-101 and update every copy (Extended Reference)</h3>
+<p class="qtext"><b>Business question.</b> The department renames CS-101 to "Introduction to Database Systems": the course document and every copied title in assignments, enrollments and submissions must change together. If a later <code>updateMany</code> fails, the failed step is re-run (or the repair comparison finds the lagging copies).</p>
+<pre>const courseId = ObjectId(&quot;6718a1c2d4e5f60103000000&quot;);
+const newTitle = &quot;Introduction to Database Systems&quot;;
+print(EJSON.stringify(db.courses.updateOne({ _id: courseId },
+  { $set: { title: newTitle, updatedAt: new Date(&quot;2026-12-10T12:00:00Z&quot;) } }), { relaxed: true }));
+print(EJSON.stringify(db.assignments.updateMany({ &quot;course._id&quot;: courseId }, { $set: { &quot;course.title&quot;: newTitle } }), { relaxed: true }));
+print(EJSON.stringify(db.enrollments.updateMany({ &quot;course._id&quot;: courseId }, { $set: { &quot;course.title&quot;: newTitle } }), { relaxed: true }));
+print(EJSON.stringify(db.submissions.updateMany({ &quot;course._id&quot;: courseId }, { $set: { &quot;course.title&quot;: newTitle } }), { relaxed: true }));
+print(EJSON.stringify(db.courses.findOne({ _id: courseId }, { _id: 0, code: 1, title: 1 }), { relaxed: true }));</pre>
+<img class="shot" src="screenshots/q08.png" alt="Result of q08">
+</div>
+<div class="qblock">
+<h3>Q09 — Operation 8: Drop a course (delete + counter decrement)</h3>
+<p class="qtext"><b>Business question.</b> Student STU-2025-00101 drops PHYS-109 (Mathematical Physics): the enrollment document is deleted and the course's active-student counter is decremented. Previous submissions remain in the history collection.</p>
+<pre>const enrollment = db.enrollments.findOneAndDelete(
+  { _id: ObjectId(&quot;6718a1c2d4e5f60105000002&quot;), status: &quot;active&quot; },
+  { projection: { _id: 1, &quot;student.studentNo&quot;: 1, &quot;course.code&quot;: 1, &quot;course.title&quot;: 1 } }
+);
+print(EJSON.stringify(enrollment, { relaxed: true }));
+print(EJSON.stringify(db.courses.updateOne(
+  { _id: ObjectId(&quot;6718a1c2d4e5f60103000026&quot;) },
+  { $inc: { enrolledCount: -1 } }
+), { relaxed: true }));</pre>
+<img class="shot" src="screenshots/q09.png" alt="Result of q09">
+</div>
+<div class="qblock">
+<h3>Q10 — Operation 10: Submission history (reference read, sort + limit)</h3>
+<p class="qtext"><b>Business question.</b> What are the ten latest submissions of student STU-2025-00101, newest first, with the assignment title and course code already stored inside each submission? Uses the index {student._id: 1, submittedAt: -1}.</p>
+<pre>db.submissions.find(
+  { &quot;student._id&quot;: ObjectId(&quot;6718a1c2d4e5f60102000000&quot;) },
+  { _id: 0, &quot;assignment.title&quot;: 1, &quot;course.code&quot;: 1, status: 1, score: 1, submittedAt: 1 }
+).sort({ submittedAt: -1 }).limit(10)
+ .forEach(d =&gt; print(EJSON.stringify(d, { relaxed: true })));</pre>
+<img class="shot" src="screenshots/q10.png" alt="Result of q10">
+</div>
+
+<!-- ============================ APPLICATION ============================ -->
+<h2>Driver script (Node.js)</h2>
+<p class="small">The same workload is also exercised from an application in <code>app/</code> (Node.js 26, official <code>mongodb</code> 6.22 driver, <code>MONGODB_URI</code> read from the environment through <code>node --env-file=../.env</code>; <code>.env.example</code> with a placeholder is committed, <code>.env</code> is ignored). <code>app/dashboard.js</code> runs the read query of operation 1 (one indexed <code>find</code> on enrollments, no <code>$lookup</code>) and prints 7 active course cards for student STU-2025-00101; <code>app/submit_assignment.js</code> runs the write query of operation 2: it reads the student, the CS-102 enrollment and a published assignment, inserts one self-contained submission with <code>insertOne</code> and increments <code>assignment.stats.submissionCount</code> with <code>$inc</code>. Recorded outputs: <code>docs/midterm/evidence/app_dashboard.txt</code> and <code>app_submit.txt</code>.</p>
+<pre>app/dashboard.js      →  Dashboard for Aruzhan Kassenov (STU-2025-00101, group SE-2502)
+                         MATH-111 Calculus II ... progress 56% grade 86.3 latest: 36.8/50 Lab 6
+                         ... 7 active enrollment document(s) read from MongoDB.
+app/submit_assignment.js → Inserted submission &lt;new ObjectId&gt;
+                         assignment: Reflection Essay — CS-102 (CS-102)
+                         counter: assignment.stats.submissionCount modified=1</pre>
+
+<h2>Reproducibility</h2>
+<p class="small"><code>README.md</code> lists the exact commands and tool versions and was tested on an empty database: <code>mongod</code> → <code>schema/create_collections.js</code> → <code>node data/generate_data.js</code> → six <code>mongoimport</code> commands → <code>data/load_submissions_insert_many.js</code> → <code>data/check_references.js</code> → the ten queries in order → <code>docs/midterm/evidence/rejected_insert.js</code> → <code>cd app &amp;&amp; npm install &amp;&amp; npm run dashboard &amp;&amp; npm run submit</code>. The rebuild reproduces the counts and outputs shown in this report; the generator was verified to be byte-identical across runs (md5 of every <code>data/import/*.json</code> file). The repository is public at github.com/Ziyadin23/nosql-university-platform, so the instructor has read access.</p>
+
+<!-- ============================ AI USAGE ============================ -->
+<div class="avoid"><h2>AI usage</h2>
+<div class="ai-empty"></div></div>
+
+</body>
+</html>

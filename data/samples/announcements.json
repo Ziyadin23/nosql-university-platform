@@ -10,5 +10,6 @@
     "_id": { "$oid": "6718a1c2d4e5f60123456001" },
     "fullName": "Dr. Aigerim Sarsenova"
   },
-  "publishedAt": { "$date": "2026-11-02T07:45:00Z" }
+  "publishedAt": { "$date": "2026-11-02T07:45:00Z" },
+  "pinned": false
 }

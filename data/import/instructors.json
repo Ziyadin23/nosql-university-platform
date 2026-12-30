@@ -1,0 +1,442 @@
+[
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000000"
+  },
+  "employeeId": "EMP-1001",
+  "fullName": "Dr. Dias Beketov",
+  "email": "dias.beketov@univ.edu.kz",
+  "department": "Computer Science",
+  "title": "Professor",
+  "officeHours": "Thu 15:00-11:00, room 281"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000001"
+  },
+  "employeeId": "EMP-1002",
+  "fullName": "Dr. Daniyar Zhumatov",
+  "email": "daniyar.zhumatov@univ.edu.kz",
+  "department": "Mathematics",
+  "title": "Professor",
+  "officeHours": "Tue 12:00-15:00, room 393"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000002"
+  },
+  "employeeId": "EMP-1003",
+  "fullName": "Dr. Kamila Yermekov",
+  "email": "kamila.yermekov@univ.edu.kz",
+  "department": "Physics",
+  "title": "Professor",
+  "officeHours": "Mon 16:00-17:00, room 428"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000003"
+  },
+  "employeeId": "EMP-1004",
+  "fullName": "Dr. Temirlan Suleimenova",
+  "email": "temirlan.suleimenova@univ.edu.kz",
+  "department": "Economics",
+  "title": "Professor",
+  "officeHours": "Mon 13:00-15:00, room 444"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000004"
+  },
+  "employeeId": "EMP-1005",
+  "fullName": "Dr. Dinara Kaliyev",
+  "email": "dinara.kaliyev@univ.edu.kz",
+  "department": "Humanities",
+  "title": "Professor",
+  "officeHours": "Tue 11:00-15:00, room 210"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000005"
+  },
+  "employeeId": "EMP-1006",
+  "fullName": "Dr. Madiyar Amangeldi",
+  "email": "madiyar.amangeldi@univ.edu.kz",
+  "department": "Engineering",
+  "title": "Professor",
+  "officeHours": "Wed 13:00-12:00, room 406"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000006"
+  },
+  "employeeId": "EMP-1007",
+  "fullName": "Dr. Arailym Omarova",
+  "email": "arailym.omarova@univ.edu.kz",
+  "department": "Computer Science",
+  "title": "Professor",
+  "officeHours": "Tue 13:00-11:00, room 257"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000007"
+  },
+  "employeeId": "EMP-1008",
+  "fullName": "Dr. Nurlan Dautova",
+  "email": "nurlan.dautova@univ.edu.kz",
+  "department": "Mathematics",
+  "title": "Professor",
+  "officeHours": "Fri 13:00-15:00, room 282"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000008"
+  },
+  "employeeId": "EMP-1009",
+  "fullName": "Dr. Saule Akhmetov",
+  "email": "saule.akhmetov@univ.edu.kz",
+  "department": "Physics",
+  "title": "Associate Professor",
+  "officeHours": "Thu 14:00-14:00, room 459"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000009"
+  },
+  "employeeId": "EMP-1010",
+  "fullName": "Dr. Bauyrzhan Rakhimova",
+  "email": "bauyrzhan.rakhimova@univ.edu.kz",
+  "department": "Economics",
+  "title": "Associate Professor",
+  "officeHours": "Thu 14:00-13:00, room 260"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100000a"
+  },
+  "employeeId": "EMP-1011",
+  "fullName": "Dr. Zarina Tulegenova",
+  "email": "zarina.tulegenova@univ.edu.kz",
+  "department": "Humanities",
+  "title": "Associate Professor",
+  "officeHours": "Fri 13:00-16:00, room 491"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100000b"
+  },
+  "employeeId": "EMP-1012",
+  "fullName": "Dr. Serik Abishev",
+  "email": "serik.abishev@univ.edu.kz",
+  "department": "Engineering",
+  "title": "Associate Professor",
+  "officeHours": "Mon 15:00-14:00, room 495"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100000c"
+  },
+  "employeeId": "EMP-1013",
+  "fullName": "Dr. Aizhan Mukhamedov",
+  "email": "aizhan.mukhamedov@univ.edu.kz",
+  "department": "Computer Science",
+  "title": "Associate Professor",
+  "officeHours": "Tue 11:00-17:00, room 484"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100000d"
+  },
+  "employeeId": "EMP-1014",
+  "fullName": "Dr. Aigerim Zhaksylykova",
+  "email": "aigerim.zhaksylykova@univ.edu.kz",
+  "department": "Mathematics",
+  "title": "Associate Professor",
+  "officeHours": "Fri 10:00-14:00, room 449"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100000e"
+  },
+  "employeeId": "EMP-1015",
+  "fullName": "Dr. Aruzhan Sarsenova",
+  "email": "aruzhan.sarsenova@univ.edu.kz",
+  "department": "Physics",
+  "title": "Associate Professor",
+  "officeHours": "Wed 12:00-16:00, room 291"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100000f"
+  },
+  "employeeId": "EMP-1016",
+  "fullName": "Dr. Nursultan Kassenov",
+  "email": "nursultan.kassenov@univ.edu.kz",
+  "department": "Economics",
+  "title": "Associate Professor",
+  "officeHours": "Mon 10:00-15:00, room 435"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000010"
+  },
+  "employeeId": "EMP-1017",
+  "fullName": "Dr. Madina Kairatova",
+  "email": "madina.kairatova@univ.edu.kz",
+  "department": "Humanities",
+  "title": "Associate Professor",
+  "officeHours": "Fri 10:00-16:00, room 513"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000011"
+  },
+  "employeeId": "EMP-1018",
+  "fullName": "Dr. Askar Baimukhanova",
+  "email": "askar.baimukhanova@univ.edu.kz",
+  "department": "Engineering",
+  "title": "Associate Professor",
+  "officeHours": "Wed 13:00-13:00, room 234"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000012"
+  },
+  "employeeId": "EMP-1019",
+  "fullName": "Dr. Amina Nurpeisov",
+  "email": "amina.nurpeisov@univ.edu.kz",
+  "department": "Computer Science",
+  "title": "Associate Professor",
+  "officeHours": "Mon 11:00-12:00, room 410"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000013"
+  },
+  "employeeId": "EMP-1020",
+  "fullName": "Dr. Ruslan Nurgaliyev",
+  "email": "ruslan.nurgaliyev@univ.edu.kz",
+  "department": "Mathematics",
+  "title": "Associate Professor",
+  "officeHours": "Tue 10:00-12:00, room 336"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000014"
+  },
+  "employeeId": "EMP-1021",
+  "fullName": "Aigerim Iskakova",
+  "email": "aigerim.iskakova@univ.edu.kz",
+  "department": "Physics",
+  "title": "Senior Lecturer",
+  "officeHours": "Thu 10:00-12:00, room 355"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000015"
+  },
+  "employeeId": "EMP-1022",
+  "fullName": "Arman Sadykov",
+  "email": "arman.sadykov@univ.edu.kz",
+  "department": "Economics",
+  "title": "Senior Lecturer",
+  "officeHours": "Tue 10:00-15:00, room 472"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000016"
+  },
+  "employeeId": "EMP-1023",
+  "fullName": "Meruyert Tolegenov",
+  "email": "meruyert.tolegenov@univ.edu.kz",
+  "department": "Humanities",
+  "title": "Senior Lecturer",
+  "officeHours": "Mon 11:00-16:00, room 327"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000017"
+  },
+  "employeeId": "EMP-1024",
+  "fullName": "Nurbek Seitova",
+  "email": "nurbek.seitova@univ.edu.kz",
+  "department": "Engineering",
+  "title": "Senior Lecturer",
+  "officeHours": "Tue 11:00-12:00, room 450"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000018"
+  },
+  "employeeId": "EMP-1025",
+  "fullName": "Gulnara Beketov",
+  "email": "gulnara.beketov@univ.edu.kz",
+  "department": "Computer Science",
+  "title": "Senior Lecturer",
+  "officeHours": "Mon 12:00-16:00, room 387"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000019"
+  },
+  "employeeId": "EMP-1026",
+  "fullName": "Talant Zhumatov",
+  "email": "talant.zhumatov@univ.edu.kz",
+  "department": "Mathematics",
+  "title": "Senior Lecturer",
+  "officeHours": "Thu 15:00-13:00, room 349"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100001a"
+  },
+  "employeeId": "EMP-1027",
+  "fullName": "Dana Yermekov",
+  "email": "dana.yermekov@univ.edu.kz",
+  "department": "Physics",
+  "title": "Senior Lecturer",
+  "officeHours": "Thu 11:00-17:00, room 237"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100001b"
+  },
+  "employeeId": "EMP-1028",
+  "fullName": "Alikhan Suleimenova",
+  "email": "alikhan.suleimenova@univ.edu.kz",
+  "department": "Economics",
+  "title": "Senior Lecturer",
+  "officeHours": "Wed 16:00-11:00, room 337"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100001c"
+  },
+  "employeeId": "EMP-1029",
+  "fullName": "Aidana Kaliyev",
+  "email": "aidana.kaliyev@univ.edu.kz",
+  "department": "Humanities",
+  "title": "Lecturer",
+  "officeHours": "Wed 10:00-11:00, room 380"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100001d"
+  },
+  "employeeId": "EMP-1030",
+  "fullName": "Yerlan Amangeldi",
+  "email": "yerlan.amangeldi@univ.edu.kz",
+  "department": "Engineering",
+  "title": "Lecturer",
+  "officeHours": "Mon 10:00-15:00, room 376"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100001e"
+  },
+  "employeeId": "EMP-1031",
+  "fullName": "Zhansaya Omarova",
+  "email": "zhansaya.omarova@univ.edu.kz",
+  "department": "Computer Science",
+  "title": "Lecturer",
+  "officeHours": "Fri 11:00-17:00, room 306"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f6010100001f"
+  },
+  "employeeId": "EMP-1032",
+  "fullName": "Bekzat Dautova",
+  "email": "bekzat.dautova@univ.edu.kz",
+  "department": "Mathematics",
+  "title": "Lecturer",
+  "officeHours": "Mon 10:00-12:00, room 483"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000020"
+  },
+  "employeeId": "EMP-1033",
+  "fullName": "Tomiris Akhmetov",
+  "email": "tomiris.akhmetov@univ.edu.kz",
+  "department": "Physics",
+  "title": "Lecturer",
+  "officeHours": "Wed 16:00-15:00, room 272"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000021"
+  },
+  "employeeId": "EMP-1034",
+  "fullName": "Sanzhar Rakhimova",
+  "email": "sanzhar.rakhimova@univ.edu.kz",
+  "department": "Economics",
+  "title": "Lecturer",
+  "officeHours": "Fri 11:00-13:00, room 374"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000022"
+  },
+  "employeeId": "EMP-1035",
+  "fullName": "Zhanar Tulegenova",
+  "email": "zhanar.tulegenova@univ.edu.kz",
+  "department": "Humanities",
+  "title": "Lecturer",
+  "officeHours": "Tue 14:00-17:00, room 380"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000023"
+  },
+  "employeeId": "EMP-1036",
+  "fullName": "Yerzhan Abishev",
+  "email": "yerzhan.abishev@univ.edu.kz",
+  "department": "Engineering",
+  "title": "Lecturer",
+  "officeHours": "Tue 15:00-11:00, room 378"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000024"
+  },
+  "employeeId": "EMP-1037",
+  "fullName": "Ainur Mukhamedov",
+  "email": "ainur.mukhamedov@univ.edu.kz",
+  "department": "Computer Science",
+  "title": "Assistant",
+  "officeHours": "Tue 11:00-12:00, room 330"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000025"
+  },
+  "employeeId": "EMP-1038",
+  "fullName": "Kairat Zhaksylykova",
+  "email": "kairat.zhaksylykova@univ.edu.kz",
+  "department": "Mathematics",
+  "title": "Assistant",
+  "officeHours": "Fri 10:00-11:00, room 409"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000026"
+  },
+  "employeeId": "EMP-1039",
+  "fullName": "Aigerim Sarsenova",
+  "email": "aigerim.sarsenova@univ.edu.kz",
+  "department": "Physics",
+  "title": "Assistant",
+  "officeHours": "Fri 14:00-15:00, room 390"
+ },
+ {
+  "_id": {
+   "$oid": "6718a1c2d4e5f60101000027"
+  },
+  "employeeId": "EMP-1040",
+  "fullName": "Kuanysh Kassenov",
+  "email": "kuanysh.kassenov@univ.edu.kz",
+  "department": "Economics",
+  "title": "Assistant",
+  "officeHours": "Wed 12:00-15:00, room 371"
+ }
+]

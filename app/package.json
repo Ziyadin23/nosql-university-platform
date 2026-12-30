@@ -1,0 +1,13 @@
+{
+  "name": "university-learning-platform-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Midterm Node.js driver demo: one read query (student dashboard) and one write query (submit an assignment).",
+  "scripts": {
+    "dashboard": "node --env-file=../.env dashboard.js",
+    "submit": "node --env-file=../.env submit_assignment.js"
+  },
+  "dependencies": {
+    "mongodb": "^6.22.0"
+  }
+}

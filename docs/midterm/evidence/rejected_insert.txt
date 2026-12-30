@@ -1,0 +1,109 @@
+REJECTED INSERT 1: Document failed validation
+{
+ "failingDocumentId": "6b3501a67a4490f2166b7672",
+ "details": {
+  "operatorName": "$jsonSchema",
+  "schemaRulesNotSatisfied": [
+   {
+    "operatorName": "properties",
+    "propertiesNotSatisfied": [
+     {
+      "propertyName": "announcements",
+      "details": [
+       {
+        "operatorName": "maxItems",
+        "specifiedAs": {
+         "maxItems": 5
+        },
+        "reason": "array did not match specified length",
+        "consideredValue": [
+         {
+          "_id": "6b3501a67a4490f2166b766c",
+          "title": "Announcement 1",
+          "body": "Body of announcement 1",
+          "publishedAt": "2026-11-01T09:00:00.000Z"
+         },
+         {
+          "_id": "6b3501a67a4490f2166b766d",
+          "title": "Announcement 2",
+          "body": "Body of announcement 2",
+          "publishedAt": "2026-11-02T09:00:00.000Z"
+         },
+         {
+          "_id": "6b3501a67a4490f2166b766e",
+          "title": "Announcement 3",
+          "body": "Body of announcement 3",
+          "publishedAt": "2026-11-03T09:00:00.000Z"
+         },
+         {
+          "_id": "6b3501a67a4490f2166b766f",
+          "title": "Announcement 4",
+          "body": "Body of announcement 4",
+          "publishedAt": "2026-11-04T09:00:00.000Z"
+         },
+         {
+          "_id": "6b3501a67a4490f2166b7670",
+          "title": "Announcement 5",
+          "body": "Body of announcement 5",
+          "publishedAt": "2026-11-05T09:00:00.000Z"
+         },
+         {
+          "_id": "6b3501a67a4490f2166b7671",
+          "title": "Announcement 6",
+          "body": "Body of announcement 6",
+          "publishedAt": "2026-11-06T09:00:00.000Z"
+         }
+        ],
+        "numberOfItems": 6
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
+REJECTED INSERT 2: Document failed validation
+{
+ "failingDocumentId": "6b3501a67a4490f2166b7673",
+ "details": {
+  "operatorName": "$jsonSchema",
+  "schemaRulesNotSatisfied": [
+   {
+    "operatorName": "properties",
+    "propertiesNotSatisfied": [
+     {
+      "propertyName": "status",
+      "details": [
+       {
+        "operatorName": "enum",
+        "specifiedAs": {
+         "enum": [
+          "active",
+          "completed",
+          "dropped"
+         ]
+        },
+        "reason": "value was not found in enum",
+        "consideredValue": "enrolled"
+       }
+      ]
+     },
+     {
+      "propertyName": "currentGrade",
+      "details": [
+       {
+        "operatorName": "maximum",
+        "specifiedAs": {
+         "maximum": 100
+        },
+        "reason": "comparison failed",
+        "consideredValue": 120
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
