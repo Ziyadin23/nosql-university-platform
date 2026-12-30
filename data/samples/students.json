@@ -1,0 +1,9 @@
+{
+  "_id": { "$oid": "6718a1c2d4e5f60123456011" },
+  "studentNo": "STU-2024-00101",
+  "fullName": "Dias Nurgaliyev",
+  "email": "dias.nurgaliyev@univ.edu.kz",
+  "program": "Software Engineering",
+  "year": 2,
+  "createdAt": { "$date": "2024-08-25T06:10:00Z" }
+}

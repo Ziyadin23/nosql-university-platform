@@ -1,0 +1,33 @@
+{
+  "_id": { "$oid": "6718a1c2d4e5f60123456701" },
+  "code": "CS-301",
+  "title": "Database Systems",
+  "department": "Computer Science",
+  "semester": "2026-Fall",
+  "credits": 5,
+  "description": "Relational and document data modelling, query processing, transactions and schema design for MongoDB.",
+  "status": "published",
+  "instructor": {
+    "_id": { "$oid": "6718a1c2d4e5f60123456001" },
+    "fullName": "Dr. Aigerim Sarsenova",
+    "title": "Associate Professor"
+  },
+  "announcements": [
+    {
+      "_id": { "$oid": "6718a1c2d4e5f60123456502" },
+      "title": "Midterm covers Weeks 1-7",
+      "body": "The midterm includes document modelling, CRUD and aggregation. Bring your student ID.",
+      "publishedAt": { "$date": "2026-11-16T09:00:00Z" }
+    },
+    {
+      "_id": { "$oid": "6718a1c2d4e5f60123456501" },
+      "title": "Lab 4 moved to Thursday",
+      "body": "This week's MongoDB lab is moved from Tuesday 10:00 to Thursday 14:00, room 305.",
+      "publishedAt": { "$date": "2026-11-02T07:45:00Z" }
+    }
+  ],
+  "enrolledCount": 42,
+  "ratingAvg": 4.6,
+  "ratingCount": 18,
+  "updatedAt": { "$date": "2026-11-18T09:30:00Z" }
+}

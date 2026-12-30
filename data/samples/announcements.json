@@ -1,0 +1,14 @@
+{
+  "_id": { "$oid": "6718a1c2d4e5f60123456501" },
+  "course": {
+    "_id": { "$oid": "6718a1c2d4e5f60123456701" },
+    "code": "CS-301"
+  },
+  "title": "Lab 4 moved to Thursday",
+  "body": "This week's MongoDB lab is moved from Tuesday 10:00 to Thursday 14:00, room 305.",
+  "author": {
+    "_id": { "$oid": "6718a1c2d4e5f60123456001" },
+    "fullName": "Dr. Aigerim Sarsenova"
+  },
+  "publishedAt": { "$date": "2026-11-02T07:45:00Z" }
+}

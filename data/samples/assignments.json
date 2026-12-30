@@ -1,0 +1,20 @@
+{
+  "_id": { "$oid": "6718a1c2d4e5f60123456201" },
+  "course": {
+    "_id": { "$oid": "6718a1c2d4e5f60123456701" },
+    "code": "CS-301",
+    "title": "Database Systems"
+  },
+  "title": "Normalization and Schema Design",
+  "description": "Normalize the given university schema to 3NF, then design an equivalent MongoDB document model and justify each embed/reference decision.",
+  "type": "homework",
+  "maxPoints": 100,
+  "dueAt": { "$date": "2026-10-12T21:59:00Z" },
+  "publishedAt": { "$date": "2026-09-22T08:00:00Z" },
+  "status": "published",
+  "allowLate": true,
+  "stats": {
+    "submissionCount": 38
+  },
+  "createdAt": { "$date": "2026-09-20T11:20:00Z" }
+}
